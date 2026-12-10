@@ -65,6 +65,8 @@ reg("raphe","Raphe nuclei",GREY,"be76698c95c3f9ea","50 Knowledge/Depression",sha
 reg("cerebellum","Cerebellum",GREY,"ea28bba30e1c0689","50 Knowledge/The Brain & Neuroscience",shape=E([0,-68,-33],[46,34,21],False))
 reg("callosum","Corpus callosum",GREY,"6eec4e18c0bca3fd","50 Knowledge/The Brain & Neuroscience",
     shape=dict(type="tube",pts=[[0,32,0],[0,26,13],[0,10,24],[0,-8,26],[0,-26,22],[0,-38,9]],radius=3.2))
+OWN={'dlpfc','vmpfc','ofc','acc','hypothalamus'}
+for r in R: r['own']=r['id'] in OWN
 for r in R:
     if r['blurb'] and not r['card']: r['extra']=[USE_LOBE] if r['kind']==BLUE else []
 GROUPS=[dict(id="pfc",name="Prefrontal cortex (PFC)",members=["dlpfc","vmpfc","ofc"],card=use("a7a9f461f27cef25"),note="50 Knowledge/Prefrontal Cortex")]
@@ -110,7 +112,7 @@ sysm("meditation","Meditation","life",["3b83e0a9773f0565"],["dlpfc","insula","ac
      [["dlpfc","insula","attention"],["insula","pcc","noticing drift"]],"#ffd24a")
 sysm("memory","Sleep and memory","life",["47582cd878400cc3","9dfabf3284343f58"],["hippocampus","thalamus","pfc","amygdala"],
      [["hippocampus","pfc","replay in deep sleep"],["hippocampus","amygdala","context"]],"#ffd24a")
-for g in GROUPS: pass
+
 out=dict(cards=CARDS,regions=R,groups=GROUPS,links=LINKS,systems=SY,
   legend=[("blue","Cortex"),("red","Emotion, threat, body state"),("orange","Reward, motivation, action"),("grey","Relays, rhythm, brainstem")],
   canvas="70 Maps/Canvas/Brain and neuroscience map.canvas")

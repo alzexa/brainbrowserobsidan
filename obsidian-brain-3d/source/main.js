@@ -45,11 +45,14 @@ function md(app, text, ctx){
 export async function mount(container, opts){
   const { app, dir, vaultName } = opts;
   if (!document.getElementById("b3d-css")){ const st=document.createElement("style"); st.id="b3d-css"; st.textContent=CSS; document.head.appendChild(st); }
-  const read = async (n)=>app.vault.adapter.readBinary(dir+"/"+n);
-  const [meta, regs, posB, idxB, labB] = await Promise.all([
-    read("brain-meta.json").then(b=>JSON.parse(new TextDecoder().decode(b))),
-    read("brain-regions.json").then(b=>JSON.parse(new TextDecoder().decode(b))),
-    read("brain-pos.i16"), read("brain-idx.u32"), read("brain-lab.u8")]);
+  const cacheKey="__b3dData:"+dir;
+  if(!window[cacheKey]){
+    const read = async (n)=>app.vault.adapter.readBinary(dir+"/"+n);
+    const js = async (n)=>JSON.parse(new TextDecoder().decode(await read(n)));
+    const [meta, regs, posB, idxB, labB, subJ, subB] = await Promise.all([js("brain-meta.json"),js("brain-regions.json"),read("brain-pos.i16"),read("brain-idx.u32"),read("brain-lab.u8"),js("subcortical.json"),read("subcortical.bin")]);
+    window[cacheKey]={meta,regs,posB,idxB,labB,subJ,subB};   // kept in memory: re-opening the note is instant
+  }
+  const {meta,regs,posB,idxB,labB,subJ,subB}=window[cacheKey];
   const pos16 = new Int16Array(posB), idx = new Uint32Array(idxB), lab = new Uint8Array(labB);
   const nv = meta.nv;
   const positions = new Float32Array(nv*3); for (let i=0;i<nv*3;i++) positions[i]=pos16[i]*meta.scale;
@@ -118,8 +121,15 @@ export async function mount(container, opts){
       if(s.rot) m.rotation.set(s.rot[0],s.rot[1]*sg,s.rot[2]*sg);
     });
   }
+  const realMesh={};
+  subJ.forEach(e=>{
+    const q=new Int16Array(subB,e.pos,e.nv*3), f=new Uint32Array(subB,e.idx,e.nf*3);
+    const p=new Float32Array(e.nv*3); for(let i=0;i<p.length;i++) p[i]=q[i]/100;
+    const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.BufferAttribute(p,3)); g.setIndex(new THREE.BufferAttribute(f,1)); g.computeVertexNormals();
+    const r=byId[e.region]; const m=addMesh(r,g,mkMat(r)); m.userData.side=e.side; (realMesh[e.region]=realMesh[e.region]||[]).push({m,p});
+  });
   regs.regions.forEach(r=>{
-    const s=r.shape; if(!s) return;
+    const s=r.shape; if(!s||realMesh[r.id]) return;
     if(s.type==="ellipsoid") ell(r,s,s.mirror);
     else if(s.type==="multi") s.parts.forEach(p=>ell(r,p,p.mirror));
     else if(s.type==="tube"){
@@ -138,6 +148,7 @@ export async function mount(container, opts){
       anchors[r.id]=[snap(L,nl,-1),snap(Rr,nr,1)].filter(Boolean);
     } else {
       const ms=regMeshes[r.id]||[];
+      if(realMesh[r.id]){ anchors[r.id]=realMesh[r.id].map(({p})=>{ const c=new THREE.Vector3(); const n=p.length/3; for(let i=0;i<p.length;i+=3){c.x+=p[i];c.y+=p[i+1];c.z+=p[i+2];} return c.divideScalar(n); }); return; }
       anchors[r.id]=ms.map(m=>{ if(r.shape.type==="tube"){ return new THREE.Vector3(0,-8,26);} const p=m.position.clone(); return p; });
       if(r.shape.type==="multi"){ const ps=anchors[r.id]; const L=ps.filter(p=>p.x<0),Rr=ps.filter(p=>p.x>=0); const avg=a=>a.reduce((s,p)=>s.add(p),new THREE.Vector3()).divideScalar(a.length||1); anchors[r.id]=[avg(L),avg(Rr)]; }
     }
@@ -214,6 +225,8 @@ export async function mount(container, opts){
       gs.forEach(g=>h+=`<div>Part of ${chip(esc(nameOf(g.id)),"grp",g.id,false)}</div>`);
       if(r.card) h+=`<div>${md(app,regs.cards[r.card].text)}</div>`; else if(r.blurb) h+=`<div>${md(app,r.blurb)}</div>`;
       if(r.extra) r.extra.forEach(c=>h+=`<details><summary>${esc(regs.cards[c].title)}</summary>${md(app,regs.cards[c].text)}</details>`);
+      if(!r.own) h+=`<div class="b3d-card"><b>No note of your own for this yet.</b> The card above is the source. <a class="b3d-open b3d-create" data-reg="${r.id}">Create a note</a></div>`;
+      h+=`<div class="b3d-prev" data-prev="${esc(r.note||"")}"></div>`;
       h+=`<div>`;
       if(r.note) h+=`<a class="b3d-open b3d-note" data-p="${esc(r.note)}">Open note: ${esc(r.note.split("/").pop())}</a>`;
       gs.forEach(g=>{ if(g.note) h+=`<a class="b3d-open b3d-note" data-p="${esc(g.note)}">Open: ${esc(g.note.split("/").pop())}</a>`; });
@@ -236,6 +249,24 @@ export async function mount(container, opts){
     kinds.forEach(([k,n])=>{ h+=`<div style="margin:3px 0"><span class="b3d-dot" style="background:#${new THREE.Color(KINDCOL[k]).getHexString()}"></span><small>${n}</small> `+regs.regions.filter(r=>r.kind===k).map(r=>chip(esc(r.name.replace(/ \(.*\)$/,"")),"reg",r.id,r.id===state.sel)).join("")+`</div>`; });
     ["network","chemical","circuit","life"].forEach(k=>{ const t={network:"Networks",chemical:"Chemicals",circuit:"Circuits",life:"Your life"}[k]; h+=`<div class="b3d-sec">${t}</div>`+regs.systems.filter(s=>s.kind===k).map(s=>chip(esc(s.name),"sys",s.id,s.id===state.sys)).join(""); });
     side.innerHTML=h; side.scrollTop=0;
+    const pv=side.querySelector(".b3d-prev"); if(pv&&pv.dataset.prev) preview(pv,pv.dataset.prev,state.sel);
+  }
+  async function preview(el,path,forSel){
+    try{
+      const f=app.vault.getAbstractFileByPath(path+".md"); if(!f) return;
+      let t=await app.vault.cachedRead(f); if(state.sel!==forSel) return;
+      t=t.replace(/^---[\s\S]*?---\s*/,"").replace(/^#+ .*\n/,"").trim(); if(!t) return;
+      if(t.length>700) t=t.slice(0,700).replace(/\s+\S*$/,"")+" …";
+      el.innerHTML=`<details open><summary>Preview of ${esc(path.split("/").pop())}</summary>${md(app,t)}</details>`;
+    }catch(e){}
+  }
+  async function createNote(id){
+    const r=byId[id]; const card=r.card?regs.cards[r.card]:null;
+    const name=r.name.replace(/ \(.*\)$/,"").replace(/[\\/:*?"<>|#^\[\]]/g," ").replace(/ +/g," ").trim();
+    const path="50 Knowledge/"+name+".md";
+    if(app.vault.getAbstractFileByPath(path)){ openNote(path); return; }
+    const body=`---\ntype: knowledge\ntags: [brain]\n---\n# ${name}\n\nStarted from [[70 Maps/Brain 3D|Brain 3D]] and the [[${regs.canvas}|Brain and neuroscience map]].\n\n${card?card.text.replace(/^### .*\n/,"")+"\n\n":""}## My notes\n\n`;
+    await app.vault.create(path,body); openNote(path);
   }
   function select(id){ state.sel=id; state.sys=null; refresh(); focusOn(id); }
   function selectSys(id){ state.sys=id; state.sel=null; refresh(); }
@@ -244,6 +275,7 @@ export async function mount(container, opts){
   function focusOn(id){ const a=anchors[id]; if(!a||!a.length) return; const p=a.reduce((s,v)=>s.add(v),new THREE.Vector3()).divideScalar(a.length); goal={p:p.clone().multiplyScalar(.5).add(target.clone().multiplyScalar(.5)),t:0}; }
   let goal=null;
   side.addEventListener("click",(e)=>{
+    const cr=e.target.closest(".b3d-create"); if(cr){ e.preventDefault(); createNote(cr.dataset.reg); return; }
     const t=e.target.closest("[data-reg],[data-sys],[data-grp],.b3d-note"); if(!t) return;
     if(t.dataset.reg) select(t.dataset.reg); else if(t.dataset.sys) selectSys(t.dataset.sys); else if(t.dataset.grp) selectGrp(t.dataset.grp);
     else if(t.dataset.p){ e.preventDefault(); openNote(t.dataset.p); }

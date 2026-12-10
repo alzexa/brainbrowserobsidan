@@ -220,7 +220,8 @@
 ],
 "shape": null,
 "blurb": null,
-"hue": 222
+"hue": 222,
+"own": true
 },
 {
 "id": "vmpfc",
@@ -236,7 +237,8 @@
 ],
 "shape": null,
 "blurb": null,
-"hue": 205
+"hue": 205,
+"own": true
 },
 {
 "id": "ofc",
@@ -258,7 +260,8 @@
 ],
 "shape": null,
 "blurb": null,
-"hue": 238
+"hue": 238,
+"own": true
 },
 {
 "id": "broca",
@@ -275,6 +278,7 @@
 "shape": null,
 "blurb": "Frontal lobe: speech production (Broca's area, usually left). Also stops actions (response inhibition). From the lobes card on your canvas.",
 "hue": 252,
+"own": false,
 "extra": [
 "506ccf4dc7b13b25"
 ]
@@ -296,6 +300,7 @@
 "shape": null,
 "blurb": "Frontal lobe: planning and sending movement (precentral gyrus, supplementary motor area, paracentral lobule). Receives the loop back from the basal ganglia via the thalamus. From the lobes card on your canvas.",
 "hue": 195,
+"own": false,
 "extra": [
 "506ccf4dc7b13b25"
 ]
@@ -313,6 +318,7 @@
 "shape": null,
 "blurb": "Parietal lobe: body sense (touch, position). The insula then turns body signals into felt states. From the lobes card on your canvas.",
 "hue": 185,
+"own": false,
 "extra": [
 "506ccf4dc7b13b25"
 ]
@@ -334,6 +340,7 @@
 "shape": null,
 "blurb": "Parietal lobe: space, where things are, attention. Together with the dorsolateral PFC it forms the **central executive network**. From the lobes and networks cards on your canvas.",
 "hue": 262,
+"own": false,
 "extra": [
 "506ccf4dc7b13b25"
 ]
@@ -351,6 +358,7 @@
 "shape": null,
 "blurb": "Parietal lobe: a node of the **default mode network** (Raichle 2001): thinking about yourself and others, remembering, imagining the future. Also reading and language (left).",
 "hue": 275,
+"own": false,
 "extra": [
 "506ccf4dc7b13b25"
 ]
@@ -370,6 +378,7 @@
 "shape": null,
 "blurb": "Inner wall of the parietal lobe: a hub of the **default mode network** (inward thinking, memory, mind-wandering). Cut away the left hemisphere to see it.",
 "hue": 288,
+"own": false,
 "extra": [
 "506ccf4dc7b13b25"
 ]
@@ -388,7 +397,8 @@
 ],
 "shape": null,
 "blurb": null,
-"hue": 170
+"hue": 170,
+"own": true
 },
 {
 "id": "insula",
@@ -402,7 +412,8 @@
 ],
 "shape": null,
 "blurb": null,
-"hue": 160
+"hue": 160,
+"own": false
 },
 {
 "id": "auditory",
@@ -419,6 +430,7 @@
 "shape": null,
 "blurb": "Temporal lobe: hearing and language understanding (Wernicke's area, usually left). From the lobes card on your canvas.",
 "hue": 215,
+"own": false,
 "extra": [
 "506ccf4dc7b13b25"
 ]
@@ -442,6 +454,7 @@
 "shape": null,
 "blurb": "Temporal lobe: faces, objects, meaning and word knowledge. Its inner side holds the amygdala and hippocampus. From the lobes card on your canvas.",
 "hue": 230,
+"own": false,
 "extra": [
 "506ccf4dc7b13b25"
 ]
@@ -459,6 +472,7 @@
 "shape": null,
 "blurb": "Underside of the temporal lobe: faces and the visual word form area (reading). A reading network region in dyslexia research.",
 "hue": 245,
+"own": false,
 "extra": [
 "506ccf4dc7b13b25"
 ]
@@ -476,6 +490,7 @@
 "shape": null,
 "blurb": "Inner temporal lobe, the gateway between cortex and hippocampus: context and scenes. Feeds the hippocampus that writes episodic memory.",
 "hue": 180,
+"own": false,
 "extra": [
 "506ccf4dc7b13b25"
 ]
@@ -503,6 +518,7 @@
 "shape": null,
 "blurb": "Occipital lobe: vision. Everything you see is processed here after the thalamus relays it. From the lobes card on your canvas.",
 "hue": 200,
+"own": false,
 "extra": [
 "506ccf4dc7b13b25"
 ]
@@ -534,7 +550,8 @@
 ]
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": false
 },
 {
 "id": "hypothalamus",
@@ -563,7 +580,8 @@
 ]
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": true
 },
 {
 "id": "pituitary",
@@ -592,7 +610,8 @@
 ]
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": false
 },
 {
 "id": "amygdala",
@@ -621,7 +640,8 @@
 ]
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": false
 },
 {
 "id": "hippocampus",
@@ -650,7 +670,8 @@
 ]
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": false
 },
 {
 "id": "bg",
@@ -722,7 +743,8 @@
 ]
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": false
 },
 {
 "id": "nacc",
@@ -751,7 +773,8 @@
 ]
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": false
 },
 {
 "id": "vta",
@@ -780,7 +803,8 @@
 ]
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": false
 },
 {
 "id": "sn",
@@ -809,7 +833,8 @@
 ]
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": false
 },
 {
 "id": "habenula",
@@ -838,7 +863,8 @@
 ]
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": false
 },
 {
 "id": "pag",
@@ -867,7 +893,8 @@
 ]
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": false
 },
 {
 "id": "brainstem",
@@ -896,7 +923,8 @@
 ]
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": false
 },
 {
 "id": "lc",
@@ -925,7 +953,8 @@
 ]
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": false
 },
 {
 "id": "raphe",
@@ -954,7 +983,8 @@
 ]
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": false
 },
 {
 "id": "cerebellum",
@@ -983,7 +1013,8 @@
 ]
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": false
 },
 {
 "id": "callosum",
@@ -1029,7 +1060,8 @@
 "radius": 3.2
 },
 "blurb": null,
-"hue": null
+"hue": null,
+"own": false
 }
 ],
 "groups": [

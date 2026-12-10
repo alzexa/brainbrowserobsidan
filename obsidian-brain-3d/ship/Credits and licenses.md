@@ -15,7 +15,8 @@ Part of [[70 Maps/Brain 3D|Brain 3D]]. Files live in this folder.
 | Region labels (`brain-lab.u8`) | `atlas-values.txt` from the same repo: the **AAL atlas** projected on that surface. Region names are in `atlas-labels.txt`. | AAL atlas: Tzourio-Mazoyer et al. (2002) *NeuroImage* 15:273-289. Please cite this if you ever share the viewer. |
 | Idea and loading approach | [BrainBrowser](https://github.com/aces/brainbrowser), McGill Centre for Integrative Neuroscience, Sherif et al. (2015) *Frontiers in Neuroinformatics* 9:22 | **AGPL-3.0**, not MIT. Full text: `LICENSE-BrainBrowser-AGPL-3.0.txt` |
 | Rendering | [Three.js](https://threejs.org) r170, bundled into `brain3d.js` (with OrbitControls) | MIT, `LICENSE-three-MIT.txt` |
-| Subcortical shapes (thalamus, amygdala, hippocampus, ...) | My own schematic ellipsoids, placed by approximate MNI coordinates. **Not an atlas**: sizes and positions are rough. | Yours |
+| Hippocampus, amygdala, thalamus, basal ganglia (caudate, putamen, pallidum), cerebellum (`subcortical.bin`) | Real shapes: the **AAL2** atlas (Rolls, Joliot & Tzourio-Mazoyer 2015 *NeuroImage*; same group as AAL), taken from the `atlasreader` Python package (BSD-3) and turned into surface meshes by `source/subcort.py`. 2 mm voxels, so the shapes are smooth and coarse. | GIN describes AAL2 as copyright freeware under the GNU GPL; the atlasreader package lists its license as "unknown". Personal use with credit. |
+| Nucleus accumbens, VTA, substantia nigra, habenula, hypothalamus, pituitary, PAG, brainstem, locus coeruleus, raphe, corpus callosum | My own schematic shapes at approximate MNI positions. **Not an atlas**: AAL2 has no mesh for these. | Yours |
 | Text, arrows, chemicals, notes | Your own [[70 Maps/Canvas/Brain and neuroscience map.canvas\|Brain and neuroscience map]] | Yours |
 
 ## What was ported and what was rewritten
@@ -26,4 +27,4 @@ Part of [[70 Maps/Brain 3D|Brain 3D]]. Files live in this folder.
 
 ## Rebuilding
 
-`source/` holds the viewer (`main.js`), the converter (`conv.py`), the generator that builds `brain-regions.json` from the canvas (`gen.py`) and the bundler script (`build.mjs`, needs `npm i three esbuild`). To change a region's atlas parts, colour or position, edit `brain-regions.json` directly.
+`source/` holds the viewer (`main.js`), the converters (`conv.py` for the cortex, `subcort.py` for the deep structures), the generator that builds `brain-regions.json` from the canvas (`gen.py`) and the bundler script (`build.mjs`, needs `npm i three esbuild`). To change a region's atlas parts, colour or position, edit `brain-regions.json` directly.
