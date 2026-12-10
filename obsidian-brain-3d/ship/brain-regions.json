@@ -1,0 +1,1751 @@
+{
+"cards": {
+"506ccf4dc7b13b25": {
+"title": "2 · The lobes (and the hidden cortex)",
+"text": "- **Frontal:** planning, control, movement, speech production (Broca's area, usually left).\n- **Parietal:** body sense, space, where things are, attention.\n- **Temporal:** hearing, language understanding (Wernicke's area), faces and objects; holds amygdala and hippocampus on its inner side.\n- **Occipital:** vision.\n- **Insula:** folded away between frontal and temporal lobes: feeling the body from inside.\n- **Cingulate cortex:** inner wall, wrapped around the corpus callosum.\n\nYour notes: [[50 Knowledge/Neocortex|Neocortex]], [[50 Knowledge/The Brain & Neuroscience|The Brain & Neuroscience]] ✅"
+},
+"8cf7fd079df0cced": {
+"title": "1 · The brain in three levels (bottom to top)",
+"text": "- **Hindbrain:** medulla (breathing, heart rate), pons (relays, locus coeruleus, raphe), **cerebellum** (coordination, timing).\n- **Midbrain:** **VTA** and **substantia nigra** (dopamine), **periaqueductal gray** (defense, pain control), orienting reflexes.\n- **Forebrain:** **thalamus**, **hypothalamus**, **basal ganglia**, **amygdala**, **hippocampus**, and the **cerebral cortex**: two hemispheres joined by the **corpus callosum**.\n\nRule of thumb: lower = faster, automatic, keeps you alive. Higher = slower, flexible, plans. All levels run at once and talk in both directions. ✅"
+},
+"4766821ed411affb": {
+"title": "Dorsolateral PFC (dlPFC)",
+"text": "**Does:** working memory, planning, rules, \"hold this, ignore that\". Core of the **central executive network**.\n**Goes wrong:** among the first functions to drop with sleep deprivation and acute stress. ✅"
+},
+"536240ca50745d77": {
+"title": "Ventromedial / medial PFC",
+"text": "**Does:** values and choices, thinking about yourself, and **calming the amygdala**: it is where \"this is safe now\" (fear extinction) is stored. Hub of the **default mode network**. ✅\n**Goes wrong:** weak vmPFC→amygdala control is linked to anxiety; overactive medial PFC to rumination. 🟡"
+},
+"caf5a98738b98df8": {
+"title": "Orbitofrontal cortex (OFC)",
+"text": "**Where:** underside of the frontal lobe, above the eyes.\n**Does:** keeps track of what each option is worth **right now** and updates when that changes. ✅\n**Goes wrong:** OFC–striatum loops are implicated in compulsions (OCD, addiction): acting on an old value that no longer fits. 🟡"
+},
+"9c7ac1ca04ddeeab": {
+"title": "Anterior cingulate (ACC) and aMCC",
+"text": "**Where:** inner wall of the frontal lobe.\n**Does:** detects conflict and errors, weighs **effort vs payoff** (\"is this worth it?\"), the unpleasantness of pain. Dorsal ACC is part of the **salience network**. ✅\nThe aMCC (mid-cingulate) is linked to tenacity and pushing through effort (Touroutoglou et al. 2020). 🟡\n**Goes wrong:** subgenual ACC overactivity in depression (Mayberg 2005); chronic pain. 🟡\n**Your notes:** [[60 Sources/Readwise/Merged from 50 Knowledge (10 Dec 2026)/Anterior Mid-Cingulate Cortex (aMCC)|Anterior Mid-Cingulate Cortex (aMCC)]], [[60 Sources/Readwise/Merged from 50 Knowledge (10 Dec 2026)/Anterior Cingulate Cortex|Anterior Cingulate Cortex]]"
+},
+"c98504418f08ce99": {
+"title": "Insula",
+"text": "**Does:** **interoception**: maps heartbeat, breath, gut, temperature and turns them into felt states. Also disgust, craving, empathy. Anterior insula is the other core of the **salience network**. ✅\nSmokers with insula damage often quit easily and without craving (Naqvi et al. 2007). 🟡 (small study)\n**Goes wrong:** anxiety (body signals read as danger), craving in addiction. 🟡\n**Your notes:** [[60 Sources/Readwise/Books/How Emotions Are Made|How Emotions Are Made]], [[50 Knowledge/Mindfulness|Mindfulness]]"
+},
+"df9fcb6fe7d5e075": {
+"title": "Thalamus",
+"text": "**Does:** the gateway to the cortex: nearly all senses (not smell) pass through it; also relays basal ganglia and cerebellum loops back to cortex. With the cortex it generates sleep rhythms (spindles). ✅\nAlso sends a quick, rough route to the amygdala, so you can react before you consciously see (LeDoux). 🟡"
+},
+"afd76bd08258c665": {
+"title": "Hypothalamus",
+"text": "**Where:** under the thalamus, about the size of an almond.\n**Does:** the homeostasis boss: hunger, thirst, temperature, sex drive, the **master clock (SCN)**, the stress response (PVN releases CRH), and command of the pituitary and the autonomic nervous system. ✅\n**Chemicals:** CRH, oxytocin and vasopressin, **orexin** (keeps you awake), many peptides.\n**Goes wrong:** narcolepsy (orexin loss), appetite and weight dysregulation, hormonal problems.\n**Your notes:** [[50 Knowledge/Hypothalamus|Hypothalamus]], [[50 Knowledge/HPA axis - (hypothalamic-pituitary-adrenal)|HPA axis - (hypothalamic-pituitary-adrenal)]]"
+},
+"1bf39f542b9bd6fc": {
+"title": "Pituitary gland",
+"text": "**Does:** the \"master gland\" hanging under the hypothalamus. Front part releases ACTH (stress), TSH (thyroid), LH/FSH (testes, so testosterone), growth hormone, prolactin. Back part releases oxytocin and vasopressin. ✅\n**Your notes:** [[50 Knowledge/HPA axis - (hypothalamic-pituitary-adrenal)|HPA axis - (hypothalamic-pituitary-adrenal)]], [[50 Knowledge/Testosterone|Testosterone]], [[50 Knowledge/Thyroid Health|Thyroid Health]]"
+},
+"ffec8a31aa46e1f4": {
+"title": "Amygdala",
+"text": "**Where:** deep in each temporal lobe, almond-shaped.\n**Does:** tags what **matters**, fast: threat above all, but also reward and social cues. Drives fear learning and makes emotional events stick in memory. ✅\n**Chemicals:** glutamate, local GABA brakes; tuned by noradrenaline, serotonin, dopamine, CRH, cortisol.\n**Goes wrong:** over-reactive in anxiety disorders and PTSD. It is not the \"fear center\" alone; fear is a whole-network state. 🟡\n**Your notes:** [[40 Life/Mental health/Anxiety|Anxiety]], [[50 Knowledge/Rejection Anxiety|Rejection Anxiety]], [[40 Life/Mental health/Social anxiety|Social anxiety]]"
+},
+"d0f94c83a5808387": {
+"title": "Hippocampus",
+"text": "**Where:** inner temporal lobe, seahorse-shaped.\n**Does:** writes new **episodic memories**, maps place and **context** (it tells the amygdala \"this place is safe\"), replays the day during sleep. Dense in cortisol receptors and helps **switch the stress response off**. ✅\n**Chemicals:** glutamate (classic site of LTP), acetylcholine for encoding.\n**Goes wrong:** chronic stress and depression are linked to smaller volume, partly reversible; early target in Alzheimer's. ✅\n**Your notes:** [[50 Knowledge/Memory|Memory]], [[50 Knowledge/Episodic memory|Episodic memory]], [[60 Sources/Readwise/Articles/Understand & Improve Memory Using Science-Based Tools  Huberman Lab Podcast #72|Understand & Improve Memory Using Science-Based Tools  Huberman Lab Podcast #72]]"
+},
+"2b2aa97050674312": {
+"title": "Basal ganglia / dorsal striatum",
+"text": "**Parts:** caudate, putamen, globus pallidus, subthalamic nucleus, substantia nigra.\n**Does:** **action selection**: loops cortex → striatum → thalamus → cortex. A \"go\" (direct, D1) and \"no-go\" (indirect, D2) pathway decide which action wins. Dorsomedial part = goal-directed actions; dorsolateral part = **habits**. ✅\n**Goes wrong:** Parkinson's, Huntington's, Tourette's, OCD, compulsive habits.\n**Your notes:** [[50 Knowledge/Habits|Habits]], [[50 Knowledge/Atomic Habits|Atomic Habits]]"
+},
+"e36b693593e8b60c": {
+"title": "Nucleus accumbens (ventral striatum)",
+"text": "**Does:** turns value into **wanting** and willingness to work for something. Gets dopamine from the VTA plus input from PFC, amygdala and hippocampus. Contains small \"liking\" hotspots (opioids, endocannabinoids). ✅\n**Goes wrong:** addiction (cue-triggered craving), depression (low motivation). ✅\n**Your notes:** [[50 Knowledge/Dopamine Nation - Dr Anna Lembke|Dopamine Nation - Dr Anna Lembke]], [[40 Life/Health/Training & Health/Healthy dopamine management|Healthy dopamine management]], [[60 Sources/Readwise/Merged from 50 Knowledge (10 Dec 2026)/Addiction|Addiction]]"
+},
+"acdfc47ea6033294": {
+"title": "VTA (ventral tegmental area)",
+"text": "**Where:** midbrain.\n**Does:** dopamine neurons that project to the nucleus accumbens (**mesolimbic**) and prefrontal cortex (**mesocortical**). They fire for **better than expected**, not for reward as such (Schultz 1997). ✅\n**Goes wrong:** addictive drugs and super-stimuli push this system much harder than natural rewards; low drive and anhedonia when it is blunted.\n**Your notes:** [[50 Knowledge/Dopamine|Dopamine]], [[50 Knowledge/Reward-Prediction Error|Reward-Prediction Error]]"
+},
+"cce14d87fa176afc": {
+"title": "Substantia nigra",
+"text": "**Where:** midbrain, next to the VTA; \"black substance\" from its pigment.\n**Does:** dopamine to the dorsal striatum (**nigrostriatal** pathway): lets you start and smooth movement, and stamps in habits. ✅\n**Goes wrong:** Parkinson's disease: symptoms appear after a large share of these neurons is already lost. ✅"
+},
+"fd97cf4cf3058345": {
+"title": "Habenula",
+"text": "**Where:** tiny, on top of the thalamus.\n**Does:** the \"anti-reward\" or disappointment signal: fires when things turn out **worse than expected** and puts the brakes on dopamine (via the RMTg) and serotonin neurons (Hikosaka 2010). ✅\n**Goes wrong:** overactive in animal models of depression; ketamine may act partly here (Yang et al. 2018, rodents). 🟡\n**Your notes:** [[50 Knowledge/Reward-Prediction Error|Reward-Prediction Error]]"
+},
+"541a931ea9c38c54": {
+"title": "Periaqueductal gray (PAG)",
+"text": "**Where:** midbrain, around the fluid canal.\n**Does:** runs defensive **output**: freezing, fight or flight, and switches on the body's own pain relief (endorphins, descending pain control). Takes orders from amygdala, hypothalamus and PFC. ✅\n🔸 Freezing up in a tense social moment is this old defense circuitry doing its job, not a character flaw."
+},
+"caf5e7b204ab5885": {
+"title": "Brainstem (medulla and pons)",
+"text": "**Does:** keeps you alive: breathing, heart rate, blood pressure, swallowing; the **arousal system** that wakes the cortex up; the origin of most cranial nerves, including the **vagus**. Home of the locus coeruleus and raphe nuclei. ✅"
+},
+"58360d752de2421c": {
+"title": "Locus coeruleus (LC)",
+"text": "**Where:** pons, a small blue spot.\n**Does:** main source of **noradrenaline** for the whole brain: alertness, arousal, focus. Moderate steady firing = focused; high = scanning, distractible, anxious (\"adaptive gain\", Aston-Jones & Cohen 2005). Almost silent in REM sleep. ✅\n**Goes wrong:** hyperarousal in anxiety and PTSD. 🟡\n**Your notes:** [[50 Knowledge/Cold Water Exposure|Cold Water Exposure]]"
+},
+"be76698c95c3f9ea": {
+"title": "Raphe nuclei",
+"text": "**Where:** midline of the brainstem.\n**Does:** main source of **serotonin** for the brain: mood stability, patience (waiting for delayed reward), impulse control, sleep-wake, appetite. ✅\n**Goes wrong:** linked to depression and anxiety, but depression is **not** simply \"low serotonin\" (Moncrieff et al. 2022 umbrella review). ✅"
+},
+"ea28bba30e1c0689": {
+"title": "Cerebellum",
+"text": "**Does:** coordination, timing, balance, and learning movements by correcting errors. Also takes part in some thinking and emotion. 🟡\nHolds most of the brain's neurons (~69 billion). ✅\nA cerebellar theory of dyslexia exists but is contested. 🟡 See [[50 Knowledge/Dyslexia|Dyslexia]]."
+},
+"6eec4e18c0bca3fd": {
+"title": "Corpus callosum",
+"text": "The left-right bridge; see the overview card. Damage or surgical cutting (\"split brain\") shows how much the two halves normally share. ✅"
+},
+"a7a9f461f27cef25": {
+"title": "Prefrontal cortex (PFC)",
+"text": "**Where:** the front of the frontal lobe.\n**Does:** executive control: keeping goals in mind, holding back impulses, switching strategy, planning.\n**Chemicals:** glutamate and GABA; tuned by **dopamine** and **noradrenaline** on an inverted U: too little (tired, bored) or too much (stressed) and it goes \"offline\" (Arnsten 2009). ✅\n**Goes wrong:** stress, sleep loss, ADHD (catecholamine signalling), depression, addiction (weaker control over cue-driven wanting).\n**Your notes:** [[50 Knowledge/Prefrontal Cortex|Prefrontal Cortex]], [[50 Knowledge/Guide to Improve Brain|Guide to Improve Brain]], [[50 Knowledge/Focus - MOC|Focus - MOC]]"
+},
+"a4bfed4ed0ca1a5d": {
+"title": "Default mode network (DMN)",
+"text": "**Nodes:** medial PFC, posterior cingulate/precuneus, angular gyrus, hippocampus (Raichle 2001). ✅\n**Does:** thinking about yourself and others, remembering, imagining the future, mind-wandering. Not \"bad\": creativity and planning use it.\n**Goes wrong:** sticky self-focused rumination in depression. 🟡\nExperienced meditators show less DMN activity during practice (Brewer et al. 2011). 🟡\n**Your notes:** [[50 Knowledge/Default Mode Network - DMN|Default Mode Network - DMN]], [[50 Knowledge/TPN - Task Positive Network|TPN - Task Positive Network]], [[50 Knowledge/Meditation|Meditation]]"
+},
+"8b231435dc7dfd70": {
+"title": "The triple network model (Menon 2011)",
+"text": "Three large networks explain a lot of everyday mental life:\n- **Default mode** (inward: self, memories, plans, mind-wandering)\n- **Central executive** (outward: focused work)\n- **Salience** (what matters right now?), which **switches** between the other two.\n\nWhen the switch sticks, you get rumination (DMN stays on), distraction, or constant alarm. Many conditions show changes here: depression, anxiety, ADHD, addiction. 🟡"
+},
+"143abba905c0f728": {
+"title": "Salience network",
+"text": "**Nodes:** anterior insula + dorsal ACC, with links to amygdala, VTA, thalamus (Seeley et al. 2007). ✅\n**Does:** flags what is important now (body signals, surprises, threats, rewards) and hands control to the right network.\n**Goes wrong:** set too sensitive in anxiety: everything looks important. 🟡"
+},
+"085755ae8143ab91": {
+"title": "Central executive network",
+"text": "**Nodes:** dorsolateral PFC + posterior parietal cortex (frontoparietal). ✅\n**Does:** holds a goal and works on it: the \"task-positive\" mode you want for editing, writing, outreach.\n**Goes wrong:** weakened by stress, sleep loss, constant interruption.\n**Your notes:** [[50 Knowledge/Full Focus Guide|Full Focus Guide]], [[50 Knowledge/Leverage Focus|Leverage Focus]]"
+},
+"b23391ada96aff86": {
+"title": "The dopamine pathways",
+"text": "- **Mesolimbic:** VTA → nucleus accumbens. Wanting, reinforcement, craving. ✅\n- **Mesocortical:** VTA → prefrontal cortex. Working memory, effort, cognitive control. ✅\n- **Nigrostriatal:** substantia nigra → dorsal striatum. Movement and habits. ✅\n- **Tuberoinfundibular:** hypothalamus → pituitary. Holds back prolactin. ✅"
+},
+"8200119ff72d90c0": {
+"title": "Dopamine",
+"text": "**From:** VTA, substantia nigra.\n**Does:** wanting, motivation, learning from prediction errors, movement. Quick bursts (phasic) teach; the steady level (tonic) sets drive. ✅\n**Not** the \"pleasure molecule\": liking runs more through opioid and endocannabinoid hotspots (Berridge & Robinson). ✅\n**Your notes:** [[50 Knowledge/Dopamine|Dopamine]], [[50 Knowledge/Tools to Manage Dopamine and Improve Motivation & Drive|Tools to Manage Dopamine and Improve Motivation & Drive]]"
+},
+"3624afb346b778b5": {
+"title": "Serotonin",
+"text": "**From:** raphe nuclei.\n**Does:** mood stability, patience, impulse control, sleep, appetite. About 90% of the body's serotonin is in the gut and does not cross into the brain. ✅\nSSRIs raise serotonin within hours but mood effects take weeks, which points to slower plasticity changes. 🟡"
+},
+"48a61a51937e57d7": {
+"title": "Noradrenaline (norepinephrine)",
+"text": "**From:** locus coeruleus (brain), sympathetic nerves (body).\n**Does:** alertness, focus, fight-or-flight. Inverted U for the PFC: a bit sharpens, a lot scatters. ✅\nCold water (14°C, 1 h) raised plasma noradrenaline ~530% and dopamine ~250% (Šrámek et al. 2000). ✅ (small study)"
+},
+"108589d0ff7a1ba2": {
+"title": "Stress: HPA axis + fast sympathetic arm",
+"text": "- **Seconds:** sympathetic nerves → adrenal medulla → **adrenaline**, plus LC noradrenaline in the brain.\n- **Minutes:** hypothalamus **CRH** → pituitary **ACTH** → adrenal cortex **cortisol**.\n- **Off switch:** cortisol feeds back on hippocampus, hypothalamus and pituitary. ✅\n\nShort bursts help you perform. Months of activation build \"allostatic load\": worse sleep, memory, mood, immunity (McEwen 1998). ✅\n**Your notes:** [[50 Knowledge/HPA axis - (hypothalamic-pituitary-adrenal)|HPA axis - (hypothalamic-pituitary-adrenal)]], [[50 Knowledge/Stress|Stress]], [[50 Knowledge/Stress Reduction|Stress Reduction]]"
+},
+"ff1151d865b9a3ff": {
+"title": "Cortisol",
+"text": "**From:** adrenal cortex (end of the HPA axis).\n**Does:** mobilises energy, sharpens memory for stressful events, has a daily rhythm that peaks shortly after waking. ✅\nChronically high: worse sleep, hippocampal and PFC function, immunity. ✅\n**Your notes:** [[50 Knowledge/Stress|Stress]]"
+},
+"e1023c615131a324": {
+"title": "Emotion regulation circuit",
+"text": "**Bottom-up:** amygdala, insula and brainstem raise the alarm.\n**Top-down:** lateral PFC (reappraisal: \"what else could this mean?\") and vmPFC (safety memory) dampen it (Ochsner & Gross 2005). ✅\nPutting feelings into words reduces amygdala responses (Lieberman et al. 2007). 🟡\n**Your notes:** [[50 Knowledge/Emotion Regulation|Emotion Regulation]], [[50 Knowledge/Emotional Processing|Emotional Processing]], [[50 Knowledge/Distress Tolerance|Distress Tolerance]]"
+},
+"3afddaef179ba660": {
+"title": "Top-down vs bottom-up",
+"text": "**Bottom-up:** the world and the body grab you (amygdala, ventral attention, body signals). **Top-down:** goals and expectations from the PFC shape what you notice and how strongly you react. ✅\nUnder high stress the balance tips bottom-up: the PFC drops out and fast reactions take over (Arnsten 2009). ✅"
+},
+"b806a698b89c3e80": {
+"title": "Sleep-wake circuits",
+"text": "- **Process S:** **adenosine** builds while you're awake = sleep pressure. **Process C:** the circadian clock in the hypothalamus (SCN), set by morning light (Borbély 1982). ✅\n- **Flip-flop switch:** the VLPO (GABA) turns off the arousal system (LC noradrenaline, raphe serotonin, histamine, orexin, acetylcholine) and vice versa, so you're either asleep or awake, rarely in between (Saper et al. 2005). ✅\n- SCN → pineal gland → **melatonin** when it's dark.\n**Your notes:** [[50 Knowledge/Sleep|Sleep]], [[50 Knowledge/Full Sleep Guide|Full Sleep Guide]], [[70 Maps/Canvas/OPTIMIZE SLEEP.canvas|OPTIMIZE SLEEP]]"
+},
+"e1a4af7398fc5898": {
+"title": "Adenosine",
+"text": "Builds up from energy use while you're awake = **sleep pressure**; cleared during sleep. **Caffeine** blocks its receptors: it hides tiredness, it doesn't remove it. Caffeine's half-life is ~5 h (range 2–10). ✅\n**Your notes:** [[50 Knowledge/Caffeine|Caffeine]], [[40 Life/Experiments/Sleep - caffeine before 10|Sleep - caffeine before 10]]"
+},
+"a35e3b2a467688fe": {
+"title": "Melatonin",
+"text": "Released by the pineal gland when it's dark, under SCN control. A **\"it is night\"** timing signal, not a strong sleeping pill. Light, especially bright light in the evening, suppresses it. ✅\n**Your notes:** [[50 Knowledge/Melatonine|Melatonine]], [[50 Knowledge/Sunlight|Sunlight]]"
+},
+"2be478bdc67c284b": {
+"title": "Vagus nerve and gut-brain axis",
+"text": "- About **80% of vagus fibers carry signals from body to brain** (heart, lungs, gut) into the brainstem (nucleus of the solitary tract), then on to hypothalamus, amygdala and insula. ✅\n- The other 20% calm the heart and drive digestion (\"rest and digest\").\n- Slow breathing with long exhales raises heart rate variability, a marker of vagal activity. ✅\n- Gut microbes signal through the vagus, immune system and metabolites (Cryan et al. 2019); human cause-and-effect evidence is still early. 🟡\n- Polyvagal theory is popular in therapy, but its specific anatomy claims are disputed. 🟡\n**Your notes:** [[50 Knowledge/Gut-Microbiome|Gut-Microbiome]], [[50 Knowledge/Breath Work|Breath Work]], [[50 Knowledge/Breathing|Breathing]]"
+},
+"fc7cec807907b0ab": {
+"title": "Habit formation loop",
+"text": "**Behaviour:** cue → routine → reward.\n**Brain:** early on, PFC + dorsomedial striatum run it **for the outcome** (goal-directed). With repetition the dorsolateral striatum takes over and it runs **from the cue** (habit) (Yin & Knowlton 2006; Graybiel 2008). ✅\nAverage time to automaticity: ~66 days, range 18–254 (Lally et al. 2010). ✅\nOld habits aren't erased, they are out-competed, and **stress shifts you back to habits** (Schwabe & Wolf 2009). ✅\n**Your notes:** [[50 Knowledge/Habits|Habits]], [[50 Knowledge/Atomic Habits|Atomic Habits]], [[50 Knowledge/Keystone Habits|Keystone Habits]], [[50 Knowledge/How to quite a bad habit?|How to quite a bad habit?]]"
+},
+"75dedd23b612b86b": {
+"title": "Prediction error: how dopamine teaches",
+"text": "Dopamine neurons fire **more** for better-than-expected, **normally** for exactly-as-expected, and **dip** for worse-than-expected (Schultz, Dayan & Montague 1997). ✅\nLearning = updating predictions. 🔸 That's why a long-awaited \"big win\" can feel flat: it was already predicted.\n**Your notes:** [[50 Knowledge/Reward-Prediction Error|Reward-Prediction Error]], [[60 Sources/Readwise/Articles/Over a Decade of Neuroeconomics What Have We Learned|Over a Decade of Neuroeconomics What Have We Learned]]"
+},
+"0e1795f2d4a7f1f5": {
+"title": "Wanting vs liking",
+"text": "Dopamine drives **wanting** (pull, craving). **Liking** (pleasure itself) comes from small opioid and endocannabinoid hotspots (Berridge & Robinson 1998). ✅\nIn addiction, wanting grows with every repetition while liking stays the same or drops (\"incentive sensitization\"). 🟡"
+},
+"94da5545d5f40ccf": {
+"title": "Procrastination 🔸",
+"text": "Procrastination is short-term **mood repair** (Sirois & Pychyl 2013): the task triggers an unpleasant feeling (insula, amygdala), avoiding it brings relief, and that relief **reinforces** avoiding (basal ganglia). ✅ model, 🔸 brain mapping\nLevers: shrink the first step (lowers the ACC's effort cost), name the feeling, and forgive yourself; forgiving yourself for procrastinating reduced it later (Wohl et al. 2010). 🟡\n**Your notes:** [[50 Knowledge/Procrastination|Procrastination]], [[50 Knowledge/Procrastination is emotional|Procrastination is emotional]], [[50 Knowledge/Tricking your brain to momentum for overcoming the struggle phase|Tricking your brain to momentum for overcoming the struggle phase]], [[50 Knowledge/All motivation is a desire to escape discomfort|All motivation is a desire to escape discomfort]]"
+},
+"64a6bebbb7ed0724": {
+"title": "Outreach fear 🔸",
+"text": "A cold email is a **social evaluation threat**: amygdala and salience network flag it and anticipation is usually worse than the event. Each email sent without disaster is **extinction learning**: the vmPFC learns \"this is safe\". That is exactly the \"many neutral interactions\" fix in your own note.\nReward the **send**, not the reply: it keeps the prediction error positive.\n**Your notes:** [[50 Knowledge/Rejection Anxiety|Rejection Anxiety]], [[40 Life/Mental health/Social anxiety|Social anxiety]], [[50 Knowledge/Fear Setting|Fear Setting]], [[30 Business/Lead workbench|Lead workbench]]"
+},
+"47ce711c82621bbc": {
+"title": "Anxiety",
+"text": "Amygdala–vmPFC balance, LC noradrenaline arousal, and the insula reading body signals as danger. ✅ / 🟡\nLevers: slow-exhale breathing (5 min of cyclic sighing a day beat mindfulness for mood in a 1-month trial, Balban et al. 2023 🟡), exercise, sleep, gradual exposure (✅ for anxiety disorders).\n**Your notes:** [[40 Life/Mental health/Anxiety|Anxiety]], [[50 Knowledge/Breath Work|Breath Work]], [[50 Knowledge/Distress Tolerance|Distress Tolerance]], [[50 Knowledge/Shame - Master Emotion|Shame - Master Emotion]]"
+},
+"d4b2d7175dafa00d": {
+"title": "Phone, easy rewards and drive 🔸",
+"text": "Frequent, easy, unpredictable rewards (feeds, porn, weed) train **cue-driven wanting** and make slow, effortful work feel flat by comparison. Fewer cheap hits + learning to enjoy the effort itself shifts the balance back.\n**Your notes:** [[40 Life/Health/Training & Health/Healthy dopamine management|Healthy dopamine management]], [[50 Knowledge/Tools to Manage Dopamine and Improve Motivation & Drive|Tools to Manage Dopamine and Improve Motivation & Drive]], [[50 Knowledge/Full Motivation Guide|Full Motivation Guide]], [[60 Sources/Readwise/Articles/Unlock Unlimited Motivation With This Hidden Brain Switch|Unlock Unlimited Motivation With This Hidden Brain Switch]]"
+},
+"903ba656f578bbdc": {
+"title": "The pleasure-pain balance",
+"text": "The brain answers every pleasure with an opposite after-effect (opponent-process theory, Solomon & Corbit 1974). With frequent strong hits, the after-effect grows: tolerance, lower mood baseline, craving. ✅ (as a model)\nLembke's clinical rule of ~4 weeks abstinence to reset is a practical guideline, not a fixed law. 🟡\n**Your notes:** [[50 Knowledge/Dopamine Nation - Dr Anna Lembke|Dopamine Nation - Dr Anna Lembke]], [[50 Knowledge/Dopamine|Dopamine]]"
+},
+"3b83e0a9773f0565": {
+"title": "Meditation",
+"text": "Trains three networks: holding attention (central executive), noticing drift (salience, insula), and letting go of mind-wandering (default mode). 🟡\nMeta-analysis: moderate benefit for anxiety, depression and pain, modest overall (Goyal et al. 2014). ✅\n**Your notes:** [[50 Knowledge/Meditation|Meditation]], [[50 Knowledge/Mindfulness|Mindfulness]], [[50 Knowledge/Personal Meditations|Personal Meditations]], [[50 Knowledge/Meta-cognition|Meta-cognition]]"
+},
+"47582cd878400cc3": {
+"title": "Sleep and memory",
+"text": "In deep (slow-wave) sleep the hippocampus replays the day and the cortex stores it; REM sleep is linked to emotional processing. ✅ / 🟡\nBrain waste clearance increases during sleep (Xie et al. 2013, mice). 🟡 in humans\n**Your notes:** [[60 Sources/Readwise/Books/Why We Sleep|Why We Sleep]] (good overview; some of its numbers have been criticised as overstated)"
+},
+"9dfabf3284343f58": {
+"title": "Synaptic plasticity and LTP",
+"text": "\"Cells that fire together wire together\" (Hebb 1949). **Long-term potentiation** was found in the hippocampus (Bliss & Lømo 1973): the NMDA receptor detects that two cells fire together, calcium flows in, and the synapse adds receptors and gets stronger. **LTD** weakens unused links. ✅\nStrongest with: repetition, attention, emotion, and **sleep** afterwards."
+}
+},
+"regions": [
+{
+"id": "dlpfc",
+"name": "Dorsolateral prefrontal cortex",
+"kind": "blue",
+"card": "4766821ed411affb",
+"note": "50 Knowledge/Prefrontal Cortex",
+"atlas": [
+3,
+4,
+7,
+8
+],
+"shape": null,
+"blurb": null,
+"hue": 222
+},
+{
+"id": "vmpfc",
+"name": "Ventromedial / medial prefrontal cortex",
+"kind": "blue",
+"card": "536240ca50745d77",
+"note": "50 Knowledge/Default Mode Network - DMN",
+"atlas": [
+23,
+24,
+25,
+26
+],
+"shape": null,
+"blurb": null,
+"hue": 205
+},
+{
+"id": "ofc",
+"name": "Orbitofrontal cortex",
+"kind": "blue",
+"card": "caf5a98738b98df8",
+"note": "50 Knowledge/Prefrontal Cortex",
+"atlas": [
+5,
+6,
+9,
+10,
+15,
+16,
+21,
+22,
+27,
+28
+],
+"shape": null,
+"blurb": null,
+"hue": 238
+},
+{
+"id": "broca",
+"name": "Inferior frontal gyrus (Broca's area)",
+"kind": "blue",
+"card": null,
+"note": "50 Knowledge/Neocortex",
+"atlas": [
+11,
+12,
+13,
+14
+],
+"shape": null,
+"blurb": "Frontal lobe: speech production (Broca's area, usually left). Also stops actions (response inhibition). From the lobes card on your canvas.",
+"hue": 252,
+"extra": [
+"506ccf4dc7b13b25"
+]
+},
+{
+"id": "motor",
+"name": "Motor and premotor cortex",
+"kind": "blue",
+"card": null,
+"note": "50 Knowledge/Neocortex",
+"atlas": [
+1,
+2,
+19,
+20,
+69,
+70
+],
+"shape": null,
+"blurb": "Frontal lobe: planning and sending movement (precentral gyrus, supplementary motor area, paracentral lobule). Receives the loop back from the basal ganglia via the thalamus. From the lobes card on your canvas.",
+"hue": 195,
+"extra": [
+"506ccf4dc7b13b25"
+]
+},
+{
+"id": "somato",
+"name": "Somatosensory cortex",
+"kind": "blue",
+"card": null,
+"note": "50 Knowledge/Neocortex",
+"atlas": [
+57,
+58
+],
+"shape": null,
+"blurb": "Parietal lobe: body sense (touch, position). The insula then turns body signals into felt states. From the lobes card on your canvas.",
+"hue": 185,
+"extra": [
+"506ccf4dc7b13b25"
+]
+},
+{
+"id": "parietal",
+"name": "Posterior parietal cortex",
+"kind": "blue",
+"card": null,
+"note": "50 Knowledge/Neocortex",
+"atlas": [
+59,
+60,
+61,
+62,
+63,
+64
+],
+"shape": null,
+"blurb": "Parietal lobe: space, where things are, attention. Together with the dorsolateral PFC it forms the **central executive network**. From the lobes and networks cards on your canvas.",
+"hue": 262,
+"extra": [
+"506ccf4dc7b13b25"
+]
+},
+{
+"id": "angular",
+"name": "Angular gyrus",
+"kind": "blue",
+"card": null,
+"note": "50 Knowledge/Default Mode Network - DMN",
+"atlas": [
+65,
+66
+],
+"shape": null,
+"blurb": "Parietal lobe: a node of the **default mode network** (Raichle 2001): thinking about yourself and others, remembering, imagining the future. Also reading and language (left).",
+"hue": 275,
+"extra": [
+"506ccf4dc7b13b25"
+]
+},
+{
+"id": "pcc",
+"name": "Posterior cingulate and precuneus",
+"kind": "blue",
+"card": null,
+"note": "50 Knowledge/Default Mode Network - DMN",
+"atlas": [
+35,
+36,
+67,
+68
+],
+"shape": null,
+"blurb": "Inner wall of the parietal lobe: a hub of the **default mode network** (inward thinking, memory, mind-wandering). Cut away the left hemisphere to see it.",
+"hue": 288,
+"extra": [
+"506ccf4dc7b13b25"
+]
+},
+{
+"id": "acc",
+"name": "Anterior and mid cingulate cortex (ACC, aMCC)",
+"kind": "blue",
+"card": "9c7ac1ca04ddeeab",
+"note": "60 Sources/Readwise/Merged from 50 Knowledge (10 Dec 2026)/Anterior Cingulate Cortex",
+"atlas": [
+31,
+32,
+33,
+34
+],
+"shape": null,
+"blurb": null,
+"hue": 170
+},
+{
+"id": "insula",
+"name": "Insula",
+"kind": "blue",
+"card": "c98504418f08ce99",
+"note": "50 Knowledge/Mindfulness",
+"atlas": [
+29,
+30
+],
+"shape": null,
+"blurb": null,
+"hue": 160
+},
+{
+"id": "auditory",
+"name": "Auditory cortex and superior temporal gyrus",
+"kind": "blue",
+"card": null,
+"note": "50 Knowledge/Neocortex",
+"atlas": [
+79,
+80,
+81,
+82
+],
+"shape": null,
+"blurb": "Temporal lobe: hearing and language understanding (Wernicke's area, usually left). From the lobes card on your canvas.",
+"hue": 215,
+"extra": [
+"506ccf4dc7b13b25"
+]
+},
+{
+"id": "temporal",
+"name": "Temporal cortex (middle and inferior)",
+"kind": "blue",
+"card": null,
+"note": "50 Knowledge/Neocortex",
+"atlas": [
+83,
+84,
+85,
+86,
+87,
+88,
+89,
+90
+],
+"shape": null,
+"blurb": "Temporal lobe: faces, objects, meaning and word knowledge. Its inner side holds the amygdala and hippocampus. From the lobes card on your canvas.",
+"hue": 230,
+"extra": [
+"506ccf4dc7b13b25"
+]
+},
+{
+"id": "fusiform",
+"name": "Fusiform gyrus",
+"kind": "blue",
+"card": null,
+"note": "50 Knowledge/Neocortex",
+"atlas": [
+55,
+56
+],
+"shape": null,
+"blurb": "Underside of the temporal lobe: faces and the visual word form area (reading). A reading network region in dyslexia research.",
+"hue": 245,
+"extra": [
+"506ccf4dc7b13b25"
+]
+},
+{
+"id": "parahip",
+"name": "Parahippocampal cortex",
+"kind": "blue",
+"card": null,
+"note": "50 Knowledge/Memory",
+"atlas": [
+39,
+40
+],
+"shape": null,
+"blurb": "Inner temporal lobe, the gateway between cortex and hippocampus: context and scenes. Feeds the hippocampus that writes episodic memory.",
+"hue": 180,
+"extra": [
+"506ccf4dc7b13b25"
+]
+},
+{
+"id": "visual",
+"name": "Visual cortex (occipital lobe)",
+"kind": "blue",
+"card": null,
+"note": "50 Knowledge/Neocortex",
+"atlas": [
+43,
+44,
+45,
+46,
+47,
+48,
+49,
+50,
+51,
+52,
+53,
+54
+],
+"shape": null,
+"blurb": "Occipital lobe: vision. Everything you see is processed here after the thalamus relays it. From the lobes card on your canvas.",
+"hue": 200,
+"extra": [
+"506ccf4dc7b13b25"
+]
+},
+{
+"id": "thalamus",
+"name": "Thalamus",
+"kind": "grey",
+"card": "df9fcb6fe7d5e075",
+"note": "50 Knowledge/The Brain & Neuroscience",
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+10,
+-18,
+8
+],
+"r": [
+8,
+13,
+8
+],
+"mirror": true,
+"rot": [
+0,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null
+},
+{
+"id": "hypothalamus",
+"name": "Hypothalamus",
+"kind": "red",
+"card": "afd76bd08258c665",
+"note": "50 Knowledge/Hypothalamus",
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+0,
+-1,
+-10
+],
+"r": [
+7,
+5,
+5
+],
+"mirror": false,
+"rot": [
+0,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null
+},
+{
+"id": "pituitary",
+"name": "Pituitary gland",
+"kind": "red",
+"card": "1bf39f542b9bd6fc",
+"note": "50 Knowledge/HPA axis - (hypothalamic-pituitary-adrenal)",
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+0,
+2,
+-26
+],
+"r": [
+4,
+4,
+3.5
+],
+"mirror": false,
+"rot": [
+0,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null
+},
+{
+"id": "amygdala",
+"name": "Amygdala",
+"kind": "red",
+"card": "ffec8a31aa46e1f4",
+"note": "40 Life/Mental health/Anxiety",
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+23,
+-4,
+-19
+],
+"r": [
+7,
+7,
+7
+],
+"mirror": true,
+"rot": [
+0,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null
+},
+{
+"id": "hippocampus",
+"name": "Hippocampus",
+"kind": "red",
+"card": "d0f94c83a5808387",
+"note": "50 Knowledge/Memory",
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+27,
+-22,
+-12
+],
+"r": [
+6,
+19,
+5
+],
+"mirror": true,
+"rot": [
+0.25,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null
+},
+{
+"id": "bg",
+"name": "Basal ganglia (striatum and pallidum)",
+"kind": "orange",
+"card": "2b2aa97050674312",
+"note": "50 Knowledge/Habits",
+"atlas": null,
+"shape": {
+"type": "multi",
+"parts": [
+{
+"type": "ellipsoid",
+"c": [
+24,
+2,
+0
+],
+"r": [
+7,
+13,
+10
+],
+"mirror": true,
+"rot": [
+0,
+0,
+0
+]
+},
+{
+"type": "ellipsoid",
+"c": [
+13,
+12,
+9
+],
+"r": [
+4.5,
+12,
+6
+],
+"mirror": true,
+"rot": [
+0,
+0,
+0
+]
+},
+{
+"type": "ellipsoid",
+"c": [
+17,
+-2,
+-1
+],
+"r": [
+4,
+6,
+6
+],
+"mirror": true,
+"rot": [
+0,
+0,
+0
+]
+}
+]
+},
+"blurb": null,
+"hue": null
+},
+{
+"id": "nacc",
+"name": "Nucleus accumbens (ventral striatum)",
+"kind": "orange",
+"card": "e36b693593e8b60c",
+"note": "50 Knowledge/Dopamine",
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+10,
+11,
+-8
+],
+"r": [
+5,
+5,
+4.5
+],
+"mirror": true,
+"rot": [
+0,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null
+},
+{
+"id": "vta",
+"name": "Ventral tegmental area (VTA)",
+"kind": "orange",
+"card": "acdfc47ea6033294",
+"note": "50 Knowledge/Dopamine",
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+0,
+-17,
+-15
+],
+"r": [
+4,
+3.5,
+3
+],
+"mirror": false,
+"rot": [
+0,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null
+},
+{
+"id": "sn",
+"name": "Substantia nigra",
+"kind": "orange",
+"card": "cce14d87fa176afc",
+"note": "50 Knowledge/Dopamine",
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+11,
+-16,
+-12
+],
+"r": [
+5,
+8,
+3
+],
+"mirror": true,
+"rot": [
+0,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null
+},
+{
+"id": "habenula",
+"name": "Habenula",
+"kind": "red",
+"card": "fd97cf4cf3058345",
+"note": "50 Knowledge/Reward-Prediction Error",
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+3.5,
+-25,
+3
+],
+"r": [
+3,
+3,
+3
+],
+"mirror": true,
+"rot": [
+0,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null
+},
+{
+"id": "pag",
+"name": "Periaqueductal gray (PAG)",
+"kind": "red",
+"card": "541a931ea9c38c54",
+"note": "50 Knowledge/Stress",
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+0,
+-30,
+-6
+],
+"r": [
+4,
+5,
+5
+],
+"mirror": false,
+"rot": [
+0,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null
+},
+{
+"id": "brainstem",
+"name": "Brainstem (midbrain, pons, medulla)",
+"kind": "grey",
+"card": "caf5e7b204ab5885",
+"note": "50 Knowledge/The Brain & Neuroscience",
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+0,
+-28,
+-42
+],
+"r": [
+11,
+12,
+26
+],
+"mirror": false,
+"rot": [
+0.2,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null
+},
+{
+"id": "lc",
+"name": "Locus coeruleus",
+"kind": "grey",
+"card": "58360d752de2421c",
+"note": "50 Knowledge/Stress",
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+5,
+-38,
+-30
+],
+"r": [
+3.5,
+3.5,
+5
+],
+"mirror": true,
+"rot": [
+0,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null
+},
+{
+"id": "raphe",
+"name": "Raphe nuclei",
+"kind": "grey",
+"card": "be76698c95c3f9ea",
+"note": "50 Knowledge/Depression",
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+0,
+-21,
+-40
+],
+"r": [
+2.8,
+2.8,
+14
+],
+"mirror": false,
+"rot": [
+0.2,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null
+},
+{
+"id": "cerebellum",
+"name": "Cerebellum",
+"kind": "grey",
+"card": "ea28bba30e1c0689",
+"note": "50 Knowledge/The Brain & Neuroscience",
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+0,
+-68,
+-33
+],
+"r": [
+46,
+34,
+21
+],
+"mirror": false,
+"rot": [
+0,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null
+},
+{
+"id": "callosum",
+"name": "Corpus callosum",
+"kind": "grey",
+"card": "6eec4e18c0bca3fd",
+"note": "50 Knowledge/The Brain & Neuroscience",
+"atlas": null,
+"shape": {
+"type": "tube",
+"pts": [
+[
+0,
+32,
+0
+],
+[
+0,
+26,
+13
+],
+[
+0,
+10,
+24
+],
+[
+0,
+-8,
+26
+],
+[
+0,
+-26,
+22
+],
+[
+0,
+-38,
+9
+]
+],
+"radius": 3.2
+},
+"blurb": null,
+"hue": null
+}
+],
+"groups": [
+{
+"id": "pfc",
+"name": "Prefrontal cortex (PFC)",
+"members": [
+"dlpfc",
+"vmpfc",
+"ofc"
+],
+"card": "a7a9f461f27cef25",
+"note": "50 Knowledge/Prefrontal Cortex"
+}
+],
+"links": [
+{
+"a": "vta",
+"b": "nacc",
+"label": "dopamine: mesolimbic (wanting)"
+},
+{
+"a": "vta",
+"b": "pfc",
+"label": "dopamine: mesocortical (effort, focus)"
+},
+{
+"a": "sn",
+"b": "bg",
+"label": "dopamine: nigrostriatal (movement, habits)"
+},
+{
+"a": "pfc",
+"b": "bg",
+"label": "goals → action selection"
+},
+{
+"a": "bg",
+"b": "thalamus",
+"label": "chosen action → back to cortex"
+},
+{
+"a": "vmpfc",
+"b": "amygdala",
+"label": "top-down calming, 'safe now'"
+},
+{
+"a": "amygdala",
+"b": "hypothalamus",
+"label": "threat → stress response"
+},
+{
+"a": "amygdala",
+"b": "pag",
+"label": "freeze / fight / flight"
+},
+{
+"a": "amygdala",
+"b": "lc",
+"label": "alarm → arousal"
+},
+{
+"a": "amygdala",
+"b": "nacc",
+"label": "emotional value"
+},
+{
+"a": "hippocampus",
+"b": "amygdala",
+"label": "context: where am I?"
+},
+{
+"a": "hippocampus",
+"b": "hypothalamus",
+"label": "cortisol feedback: switch stress off"
+},
+{
+"a": "hypothalamus",
+"b": "pituitary",
+"label": "CRH, releasing hormones"
+},
+{
+"a": "thalamus",
+"b": "amygdala",
+"label": "quick rough route"
+},
+{
+"a": "habenula",
+"b": "vta",
+"label": "'worse than expected' → brake"
+},
+{
+"a": "habenula",
+"b": "raphe",
+"label": "brake on serotonin"
+},
+{
+"a": "insula",
+"b": "acc",
+"label": "salience network core"
+},
+{
+"a": "acc",
+"b": "dlpfc",
+"label": "conflict → more control"
+},
+{
+"a": "brainstem",
+"b": "hypothalamus",
+"label": "body signals (vagus)"
+},
+{
+"a": "ofc",
+"b": "nacc",
+"label": "current value"
+}
+],
+"systems": [
+{
+"id": "dmn",
+"name": "Default mode network",
+"kind": "network",
+"cards": [
+"a4bfed4ed0ca1a5d",
+"8b231435dc7dfd70"
+],
+"members": [
+"vmpfc",
+"pcc",
+"angular",
+"hippocampus"
+],
+"links": [
+[
+"vmpfc",
+"pcc",
+""
+],
+[
+"pcc",
+"angular",
+""
+],
+[
+"pcc",
+"hippocampus",
+""
+],
+[
+"vmpfc",
+"hippocampus",
+""
+]
+],
+"color": "#a06bff"
+},
+{
+"id": "salience",
+"name": "Salience network",
+"kind": "network",
+"cards": [
+"143abba905c0f728",
+"8b231435dc7dfd70"
+],
+"members": [
+"insula",
+"acc",
+"amygdala",
+"vta",
+"thalamus"
+],
+"links": [
+[
+"insula",
+"acc",
+"core"
+],
+[
+"insula",
+"amygdala",
+""
+],
+[
+"acc",
+"amygdala",
+""
+],
+[
+"insula",
+"thalamus",
+""
+],
+[
+"acc",
+"vta",
+""
+]
+],
+"color": "#a06bff"
+},
+{
+"id": "cen",
+"name": "Central executive network",
+"kind": "network",
+"cards": [
+"085755ae8143ab91",
+"8b231435dc7dfd70"
+],
+"members": [
+"dlpfc",
+"parietal"
+],
+"links": [
+[
+"dlpfc",
+"parietal",
+"frontoparietal"
+]
+],
+"color": "#a06bff"
+},
+{
+"id": "dopamine",
+"name": "Dopamine pathways",
+"kind": "chemical",
+"cards": [
+"b23391ada96aff86",
+"8200119ff72d90c0"
+],
+"members": [
+"vta",
+"sn",
+"nacc",
+"bg",
+"pfc",
+"habenula"
+],
+"links": [
+[
+"vta",
+"nacc",
+"mesolimbic (wanting)"
+],
+[
+"vta",
+"pfc",
+"mesocortical (effort, focus)"
+],
+[
+"sn",
+"bg",
+"nigrostriatal (movement, habits)"
+],
+[
+"habenula",
+"vta",
+"brake: worse than expected"
+]
+],
+"color": "#ff9a3c"
+},
+{
+"id": "serotonin",
+"name": "Serotonin",
+"kind": "chemical",
+"cards": [
+"3624afb346b778b5"
+],
+"members": [
+"raphe",
+"pfc",
+"amygdala",
+"hippocampus",
+"bg",
+"hypothalamus"
+],
+"links": [
+[
+"raphe",
+"pfc",
+"serotonin"
+],
+[
+"raphe",
+"amygdala",
+""
+],
+[
+"raphe",
+"hippocampus",
+""
+],
+[
+"raphe",
+"bg",
+""
+],
+[
+"raphe",
+"hypothalamus",
+""
+]
+],
+"color": "#3fc57a"
+},
+{
+"id": "noradrenaline",
+"name": "Noradrenaline",
+"kind": "chemical",
+"cards": [
+"48a61a51937e57d7"
+],
+"members": [
+"lc",
+"pfc",
+"amygdala",
+"hippocampus",
+"thalamus"
+],
+"links": [
+[
+"lc",
+"pfc",
+"noradrenaline"
+],
+[
+"lc",
+"amygdala",
+""
+],
+[
+"lc",
+"hippocampus",
+""
+],
+[
+"lc",
+"thalamus",
+""
+]
+],
+"color": "#3fc57a"
+},
+{
+"id": "stress",
+"name": "Stress: HPA axis",
+"kind": "circuit",
+"cards": [
+"108589d0ff7a1ba2",
+"ff1151d865b9a3ff"
+],
+"members": [
+"amygdala",
+"hypothalamus",
+"pituitary",
+"hippocampus",
+"pag",
+"lc",
+"brainstem"
+],
+"links": [
+[
+"amygdala",
+"hypothalamus",
+"threat"
+],
+[
+"hypothalamus",
+"pituitary",
+"CRH"
+],
+[
+"hippocampus",
+"hypothalamus",
+"switch off"
+],
+[
+"amygdala",
+"pag",
+"freeze/flight"
+],
+[
+"amygdala",
+"lc",
+"alarm"
+]
+],
+"color": "#ff5c5c"
+},
+{
+"id": "emoreg",
+"name": "Emotion regulation circuit",
+"kind": "circuit",
+"cards": [
+"e1023c615131a324",
+"3afddaef179ba660"
+],
+"members": [
+"vmpfc",
+"dlpfc",
+"amygdala",
+"insula",
+"brainstem"
+],
+"links": [
+[
+"vmpfc",
+"amygdala",
+"safe now"
+],
+[
+"dlpfc",
+"amygdala",
+"reappraisal"
+],
+[
+"amygdala",
+"insula",
+""
+],
+[
+"amygdala",
+"brainstem",
+"bottom-up alarm"
+]
+],
+"color": "#ff5c5c"
+},
+{
+"id": "sleep",
+"name": "Sleep-wake circuits",
+"kind": "circuit",
+"cards": [
+"b806a698b89c3e80",
+"e1a4af7398fc5898",
+"a35e3b2a467688fe"
+],
+"members": [
+"hypothalamus",
+"thalamus",
+"brainstem",
+"raphe",
+"lc"
+],
+"links": [
+[
+"hypothalamus",
+"brainstem",
+"flip-flop switch"
+],
+[
+"brainstem",
+"thalamus",
+"arousal"
+],
+[
+"hypothalamus",
+"thalamus",
+""
+]
+],
+"color": "#6bb6ff"
+},
+{
+"id": "vagus",
+"name": "Vagus nerve and gut-brain",
+"kind": "circuit",
+"cards": [
+"2be478bdc67c284b"
+],
+"members": [
+"brainstem",
+"hypothalamus",
+"amygdala",
+"insula"
+],
+"links": [
+[
+"brainstem",
+"hypothalamus",
+"body to brain"
+],
+[
+"brainstem",
+"amygdala",
+""
+],
+[
+"brainstem",
+"insula",
+""
+]
+],
+"color": "#6bb6ff"
+},
+{
+"id": "habit",
+"name": "Habit formation loop",
+"kind": "life",
+"cards": [
+"fc7cec807907b0ab",
+"75dedd23b612b86b",
+"0e1795f2d4a7f1f5"
+],
+"members": [
+"pfc",
+"bg",
+"nacc",
+"vta"
+],
+"links": [
+[
+"vta",
+"nacc",
+"teaches wanting"
+],
+[
+"pfc",
+"bg",
+"goal-directed"
+],
+[
+"bg",
+"thalamus",
+"habit loop"
+]
+],
+"color": "#ffd24a"
+},
+{
+"id": "procrast",
+"name": "Procrastination 🔸",
+"kind": "life",
+"cards": [
+"94da5545d5f40ccf"
+],
+"members": [
+"insula",
+"amygdala",
+"bg",
+"pfc"
+],
+"links": [
+[
+"insula",
+"amygdala",
+"unpleasant feeling"
+],
+[
+"amygdala",
+"bg",
+"relief reinforces avoiding"
+]
+],
+"color": "#ffd24a"
+},
+{
+"id": "outreach",
+"name": "Outreach fear 🔸",
+"kind": "life",
+"cards": [
+"64a6bebbb7ed0724"
+],
+"members": [
+"amygdala",
+"vmpfc",
+"acc",
+"insula"
+],
+"links": [
+[
+"amygdala",
+"insula",
+"threat flagged"
+],
+[
+"vmpfc",
+"amygdala",
+"extinction learning"
+]
+],
+"color": "#ffd24a"
+},
+{
+"id": "anxiety",
+"name": "Anxiety",
+"kind": "life",
+"cards": [
+"47ce711c82621bbc"
+],
+"members": [
+"amygdala",
+"vmpfc",
+"lc",
+"insula"
+],
+"links": [
+[
+"vmpfc",
+"amygdala",
+"weak calming"
+],
+[
+"lc",
+"amygdala",
+"arousal"
+],
+[
+"insula",
+"amygdala",
+"body signals read as danger"
+]
+],
+"color": "#ffd24a"
+},
+{
+"id": "easyrewards",
+"name": "Phone, easy rewards and drive 🔸",
+"kind": "life",
+"cards": [
+"d4b2d7175dafa00d",
+"903ba656f578bbdc"
+],
+"members": [
+"nacc",
+"vta",
+"pfc"
+],
+"links": [
+[
+"vta",
+"nacc",
+"cue-driven wanting"
+],
+[
+"pfc",
+"nacc",
+"slow control"
+]
+],
+"color": "#ffd24a"
+},
+{
+"id": "meditation",
+"name": "Meditation",
+"kind": "life",
+"cards": [
+"3b83e0a9773f0565"
+],
+"members": [
+"dlpfc",
+"insula",
+"acc",
+"pcc",
+"parietal"
+],
+"links": [
+[
+"dlpfc",
+"insula",
+"attention"
+],
+[
+"insula",
+"pcc",
+"noticing drift"
+]
+],
+"color": "#ffd24a"
+},
+{
+"id": "memory",
+"name": "Sleep and memory",
+"kind": "life",
+"cards": [
+"47582cd878400cc3",
+"9dfabf3284343f58"
+],
+"members": [
+"hippocampus",
+"thalamus",
+"pfc",
+"amygdala"
+],
+"links": [
+[
+"hippocampus",
+"pfc",
+"replay in deep sleep"
+],
+[
+"hippocampus",
+"amygdala",
+"context"
+]
+],
+"color": "#ffd24a"
+}
+],
+"legend": [
+[
+"blue",
+"Cortex"
+],
+[
+"red",
+"Emotion, threat, body state"
+],
+[
+"orange",
+"Reward, motivation, action"
+],
+[
+"grey",
+"Relays, rhythm, brainstem"
+]
+],
+"canvas": "70 Maps/Canvas/Brain and neuroscience map.canvas"
+}
