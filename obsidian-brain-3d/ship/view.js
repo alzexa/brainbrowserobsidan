@@ -4,9 +4,14 @@ try {
   const dir = "90 System/Brain 3D";
   const box = dv.container.createDiv();
   box.setText("Loading the brain…");
-  if (!window.Brain3D) {
+  // reload the viewer code and data whenever the files changed (no need to restart Obsidian)
+  const st = await app.vault.adapter.stat(dir + "/brain3d.js");
+  const ver = String(st ? st.mtime + ":" + st.size : "0");
+  if (!window.Brain3D || window.__b3dVer !== ver) {
+    for (const k of Object.keys(window)) if (k.startsWith("__b3dData:")) delete window[k];
     const code = await app.vault.adapter.read(dir + "/brain3d.js");
     (0, eval)(code);
+    window.__b3dVer = ver;
   }
   await window.Brain3D.mount(box, { app, dir, vaultName: app.vault.getName() });
 } catch (e) {

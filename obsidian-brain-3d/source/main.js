@@ -49,10 +49,10 @@ export async function mount(container, opts){
   if(!window[cacheKey]){
     const read = async (n)=>app.vault.adapter.readBinary(dir+"/"+n);
     const js = async (n)=>JSON.parse(new TextDecoder().decode(await read(n)));
-    const [meta, regs, posB, idxB, labB, subJ, subB] = await Promise.all([js("brain-meta.json"),js("brain-regions.json"),read("brain-pos.i16"),read("brain-idx.u32"),read("brain-lab.u8"),js("subcortical.json"),read("subcortical.bin")]);
-    window[cacheKey]={meta,regs,posB,idxB,labB,subJ,subB};   // kept in memory: re-opening the note is instant
+    const [meta, regs, posB, idxB, labB, subJ, subB, thickB] = await Promise.all([js("brain-meta.json"),js("brain-regions.json"),read("brain-pos.i16"),read("brain-idx.u32"),read("brain-lab.u8"),js("subcortical.json"),read("subcortical.bin"),read("brain-thick.u8")]);
+    window[cacheKey]={meta,regs,posB,idxB,labB,subJ,subB,thickB};   // kept in memory: re-opening the note is instant
   }
-  const {meta,regs,posB,idxB,labB,subJ,subB}=window[cacheKey];
+  const {meta,regs,posB,idxB,labB,subJ,subB,thickB}=window[cacheKey];
   const pos16 = new Int16Array(posB), idx = new Uint32Array(idxB), lab = new Uint8Array(labB);
   const nv = meta.nv;
   const positions = new Float32Array(nv*3); for (let i=0;i<nv*3;i++) positions[i]=pos16[i]*meta.scale;
@@ -101,6 +101,9 @@ export async function mount(container, opts){
     regColor[r.id]=c;
     if(r.atlas) regVerts[r.id].forEach(i=>{base[i*3]=c.r;base[i*3+1]=c.g;base[i*3+2]=c.b;});
   });
+  const baseReg=new Float32Array(base), baseThick=new Float32Array(nv*3);
+  { const th=new Uint8Array(thickB), st=[[.27,0,.33],[.23,.32,.55],[.13,.57,.55],[.37,.79,.38],[.99,.9,.14]];
+    for(let i=0;i<nv;i++){ const x=th[i]/255*4, k=Math.min(3,Math.floor(x)), f=x-k; for(let c=0;c<3;c++) baseThick[i*3+c]=st[k][c]*(1-f)+st[k+1][c]*f; } }
   cur.set(base);
   geo.setAttribute("color",new THREE.BufferAttribute(cur,3));
   const cutPlane=new THREE.Plane(new THREE.Vector3(1,0,0),0);
@@ -283,6 +286,8 @@ export async function mount(container, opts){
   // ---------- toolbar
   const mkBtn=(label,fn)=>{ const b=document.createElement("button"); b.textContent=label; b.addEventListener("click",()=>fn(b)); bar.appendChild(b); return b; };
   const modes=["solid","glass","hidden"], mb=mkBtn("Cortex: solid",()=>{ state.cortexMode=modes[(modes.indexOf(state.cortexMode)+1)%3]; mb.textContent="Cortex: "+state.cortexMode; applyMode(); });
+  const colb=mkBtn("Colour: regions",()=>{ state.thick=!state.thick; colb.textContent="Colour: "+(state.thick?"thickness":"regions"); base.set(state.thick?baseThick:baseReg); legend.style.display=state.thick?"block":"none"; paint(); });
+  const legend=document.createElement("div"); legend.className="b3d-hint"; legend.style.cssText="left:auto;right:10px;display:none"; legend.innerHTML='cortical thickness <span style="display:inline-block;width:90px;height:8px;vertical-align:middle;background:linear-gradient(90deg,#450054,#3b5189,#218f8c,#5eca61,#fde724)"></span> 1 to 6 mm'; view.appendChild(legend);
   const cb=mkBtn("Cut left side",()=>{ state.cutLeft=!state.cutLeft; cb.classList.toggle("on",state.cutLeft); applyMode(); });
   const sb=mkBtn("Spin",()=>{ state.spin=!state.spin; sb.classList.toggle("on",state.spin); });
   const views={Left:[-1,0,0.12],Right:[1,0,0.12],Top:[0,-.001,1],Front:[0,1,0.1],Back:[0,-1,0.1]};
@@ -331,4 +336,46 @@ export async function mount(container, opts){
     controls.update(); renderer.render(scene,camera);
   }
   applyMode(); refresh(); loop();
+}
+
+export async function mountVolume(container,{app,dir}){
+  if (!document.getElementById("b3d-css")){ const st=document.createElement("style"); st.id="b3d-css"; st.textContent=CSS; document.head.appendChild(st); }
+  const read=async n=>app.vault.adapter.readBinary(dir+"/"+n);
+  const meta=JSON.parse(new TextDecoder().decode(await read("structural-meta.json")));
+  const vol=new Uint8Array(await read("structural-2mm.u8"));
+  const [ni,nj,nk]=meta.dims, vx=meta.voxel_mm;
+  container.innerHTML="";
+  const root=document.createElement("div"); root.className="b3d"; container.appendChild(root);
+  root.style.cssText="display:block";
+  root.innerHTML=`<div class="b3d-vol" style="display:flex;gap:8px;flex-wrap:wrap"></div><div class="b3d-volinfo" style="margin:8px 0;color:var(--text-muted)"></div><label>Brightness <input type="range" min="40" max="300" value="130" class="b3d-bri"></label>`;
+  const wrap=root.querySelector(".b3d-vol"), info=root.querySelector(".b3d-volinfo"), bri=root.querySelector(".b3d-bri");
+  const pos={i:ni>>1,j:nj>>1,k:nk>>1};
+  const at=(i,j,k)=>vol[(i*nj+j)*nk+k];
+  // panel: fixed axis, horizontal axis, vertical axis (up = high k, or high j for axial)
+  const P=[{name:"Sagittal",fix:"i",h:"j",v:"k",w:nj,hh:nk},{name:"Coronal",fix:"j",h:"i",v:"k",w:ni,hh:nk},{name:"Axial",fix:"k",h:"i",v:"j",w:ni,hh:nj}];
+  const dimOf={i:ni,j:nj,k:nk};
+  P.forEach(p=>{
+    const d=document.createElement("div"); d.style.cssText="flex:1 1 220px;min-width:200px";
+    d.innerHTML=`<div class="b3d-sec">${p.name}</div><canvas style="width:100%;background:#000;border-radius:8px;cursor:crosshair;image-rendering:auto"></canvas><input type="range" style="width:100%">`;
+    wrap.appendChild(d); p.cv=d.querySelector("canvas"); p.cv.width=p.w; p.cv.height=p.hh; p.ctx=p.cv.getContext("2d"); p.img=p.ctx.createImageData(p.w,p.hh);
+    p.sl=d.querySelector("input"); p.sl.min=0; p.sl.max=dimOf[p.fix]-1; p.sl.value=pos[p.fix];
+    p.sl.addEventListener("input",()=>{pos[p.fix]=+p.sl.value; draw();});
+    const set=e=>{ const r=p.cv.getBoundingClientRect(); const x=Math.floor((e.clientX-r.left)/r.width*p.w), y=p.hh-1-Math.floor((e.clientY-r.top)/r.height*p.hh); pos[p.h]=Math.max(0,Math.min(dimOf[p.h]-1,x)); pos[p.v]=Math.max(0,Math.min(dimOf[p.v]-1,y)); draw(); };
+    let down=false; p.cv.addEventListener("pointerdown",e=>{down=true;p.cv.setPointerCapture(e.pointerId);set(e);}); p.cv.addEventListener("pointermove",e=>{if(down)set(e);}); p.cv.addEventListener("pointerup",()=>down=false);
+  });
+  function draw(){
+    const g=bri.value/100;
+    P.forEach(p=>{
+      const d=p.img.data;
+      for(let y=0;y<p.hh;y++) for(let x=0;x<p.w;x++){
+        const c={i:pos.i,j:pos.j,k:pos.k}; c[p.fix]=pos[p.fix]; c[p.h]=x; c[p.v]=p.hh-1-y;
+        const v=Math.min(255,at(c.i,c.j,c.k)*g), o=(y*p.w+x)*4; d[o]=d[o+1]=d[o+2]=v; d[o+3]=255;
+      }
+      p.ctx.putImageData(p.img,0,0);
+      const cx=pos[p.h]+.5, cy=p.hh-pos[p.v]-.5; p.ctx.strokeStyle="rgba(255,210,74,.8)"; p.ctx.lineWidth=1; p.ctx.beginPath(); p.ctx.moveTo(cx,0);p.ctx.lineTo(cx,p.hh);p.ctx.moveTo(0,cy);p.ctx.lineTo(p.w,cy);p.ctx.stroke();
+      p.sl.value=pos[p.fix];
+    });
+    info.textContent=`voxel (${pos.i}, ${pos.j}, ${pos.k}) of ${ni}x${nj}x${nk}, ${vx[0]} mm voxels · intensity ${at(pos.i,pos.j,pos.k)}/255`;
+  }
+  bri.addEventListener("input",draw); draw();
 }
