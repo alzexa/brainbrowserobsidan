@@ -58,13 +58,17 @@ reg("nacc","Nucleus accumbens (ventral striatum)",ORG,"e36b693593e8b60c","50 Kno
 reg("vta","Ventral tegmental area (VTA)",ORG,"acdfc47ea6033294","50 Knowledge/Dopamine",shape=E([0,-17,-15],[4,3.5,3],False))
 reg("sn","Substantia nigra",ORG,"cce14d87fa176afc","50 Knowledge/Dopamine",shape=E([11,-16,-12],[5,8,3]))
 reg("habenula","Habenula",RED,"fd97cf4cf3058345","50 Knowledge/Reward-Prediction Error",shape=E([3.5,-25,3],[3,3,3]))
-reg("pag","Periaqueductal gray (PAG)",RED,"541a931ea9c38c54","50 Knowledge/Stress",shape=E([0,-30,-6],[4,5,5],False))
+reg("pag","Periaqueductal gray (PAG)",RED,"541a931ea9c38c54","50 Knowledge/Stress",shape=E([0,-33,-9],[4,4,4.5],False))
 reg("brainstem","Brainstem (midbrain, pons, medulla)",GREY,"caf5e7b204ab5885","50 Knowledge/The Brain & Neuroscience",shape=E([0,-28,-42],[11,12,26],False,[0.2,0,0]))
-reg("lc","Locus coeruleus",GREY,"58360d752de2421c","50 Knowledge/Stress",shape=E([5,-38,-30],[3.5,3.5,5],True))
-reg("raphe","Raphe nuclei",GREY,"be76698c95c3f9ea","50 Knowledge/Depression",shape=E([0,-21,-40],[2.8,2.8,14],False,[0.2,0,0]))
+reg("lc","Locus coeruleus",GREY,"58360d752de2421c","50 Knowledge/Stress",shape=E([5,-37,-26],[2.6,2.6,5],True))
+reg("raphe","Raphe nuclei",GREY,"be76698c95c3f9ea","50 Knowledge/Depression",shape=E([0,-30,-26],[2.2,3,15],False))
 reg("cerebellum","Cerebellum",GREY,"ea28bba30e1c0689","50 Knowledge/The Brain & Neuroscience",shape=E([0,-68,-33],[46,34,21],False))
 reg("callosum","Corpus callosum",GREY,"6eec4e18c0bca3fd","50 Knowledge/The Brain & Neuroscience",
     shape=dict(type="tube",pts=[[0,32,0],[0,26,13],[0,10,24],[0,-8,26],[0,-26,22],[0,-38,9]],radius=3.2))
+SMALL={'lc','raphe','pag','vta','sn','habenula','nacc','pituitary','hypothalamus'}
+for r in R:
+    r['small']=r['id'] in SMALL
+    r['alpha']=0.5 if r['id']=='brainstem' else 1
 OWN={'dlpfc','vmpfc','ofc','acc','hypothalamus'}
 for r in R: r['own']=r['id'] in OWN
 for r in R:

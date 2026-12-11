@@ -18,7 +18,8 @@ Part of [[70 Maps/Brain 3D|Brain 3D]]. Files live in this folder.
 | Brain slices (`structural-2mm.u8`) | `structural.nii` example T1 MRI from the BrainBrowser repo, averaged down to 2 mm voxels. Subject and origin are not stated in the repo. | BrainBrowser repo, AGPL-3.0 |
 | Rendering | [Three.js](https://threejs.org) r170, bundled into `brain3d.js` (with OrbitControls) | MIT, `LICENSE-three-MIT.txt` |
 | Hippocampus, amygdala, thalamus, basal ganglia (caudate, putamen, pallidum), cerebellum (`subcortical.bin`) | Real shapes: the **AAL2** atlas (Rolls, Joliot & Tzourio-Mazoyer 2015 *NeuroImage*; same group as AAL), taken from the `atlasreader` Python package (BSD-3) and turned into surface meshes by `source/subcort.py`. 2 mm voxels, so the shapes are smooth and coarse. | GIN describes AAL2 as copyright freeware under the GNU GPL; the atlasreader package lists its license as "unknown". Personal use with credit. |
-| Nucleus accumbens, VTA, substantia nigra, habenula, hypothalamus, pituitary, PAG, brainstem, locus coeruleus, raphe, corpus callosum | My own schematic shapes at approximate MNI positions. **Not an atlas**: AAL2 has no mesh for these. | Yours |
+| Brainstem and nucleus accumbens (`subcortical.bin`) | **Harvard-Oxford subcortical atlas** (Makris, Goldstein, Kennedy et al. 2006; Frazier et al. 2005; Desikan et al. 2006; Goldstein et al. 2007), from the `atlasreader` package. | FSL licence (free for non-commercial use). Personal use only. |
+| VTA, substantia nigra, habenula, hypothalamus, pituitary, PAG, locus coeruleus, raphe, corpus callosum | My own schematic shapes at approximate MNI positions. **Not an atlas**: AAL2 has no mesh for these. | Yours |
 | Text, arrows, chemicals, notes | Your own [[70 Maps/Canvas/Brain and neuroscience map.canvas\|Brain and neuroscience map]] | Yours |
 
 ## What was ported and what was rewritten

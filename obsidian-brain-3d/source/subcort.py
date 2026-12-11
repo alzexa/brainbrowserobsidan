@@ -9,6 +9,17 @@ print("AAL2 insula L",cen([3001]) if 3001 in A else None)
 groups={"hippocampus":[4101,4102],"amygdala":[4201,4202],"thalamus":[7101,7102],"bg":[7001,7002,7011,7012,7021,7022],
  "cerebellum":[9001,9002,9011,9012,9021,9022,9031,9032,9041,9042,9051,9052,9061,9062,9071,9072,9081,9082]+[9100,9110,9120,9130,9140,9150,9160,9170]}
 out={};blobs=[];meta={}
+HO=nib.load("/tmp/atl/ar/atlasreader/data/atlases/atlas_harvard_oxford.nii.gz");HA=HO.affine
+def mesh_ho(vol,aff,thr=40,sigma=0.8,zoomf=1):
+    m=(vol>=thr).astype(np.float32)
+    z=gaussian_filter(m,sigma); v,f,_,_=marching_cubes(z,0.4)
+    return (aff@np.c_[v,np.ones(len(v))].T).T[:,:3].astype(np.float32),f.astype(np.uint32)
+extra=[("brainstem","M",101),("nacc","L",104),("nacc","R",112)]
+for k,side,idx in extra:
+    v,f=mesh_ho(np.asarray(HO.dataobj[...,idx]),HA)
+    print(k,side,len(v),v.min(0).round(0),v.max(0).round(0))
+    blobs.append((k,side,v,f))
+
 for k,ids in groups.items():
     m=np.isin(A,ids).astype(np.float32)
     parts=[]

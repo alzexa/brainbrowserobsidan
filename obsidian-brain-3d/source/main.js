@@ -104,6 +104,11 @@ export async function mount(container, opts){
   const baseReg=new Float32Array(base), baseThick=new Float32Array(nv*3);
   { const th=new Uint8Array(thickB), st=[[.27,0,.33],[.23,.32,.55],[.13,.57,.55],[.37,.79,.38],[.99,.9,.14]];
     for(let i=0;i<nv;i++){ const x=th[i]/255*4, k=Math.min(3,Math.floor(x)), f=x-k; for(let c=0;c<3;c++) baseThick[i*3+c]=st[k][c]*(1-f)+st[k+1][c]*f; } }
+  const NETS=["dmn","salience","cen"], NETCOL={dmn:0xa06bff,salience:0xff7a59,cen:0x4aa3ff};
+  const netOf={}; NETS.forEach(n=>regs.systems.find(s=>s.id===n).members.flatMap(expand).forEach(id=>{ if(!netOf[id]) netOf[id]=n; }));
+  const baseNet=new Float32Array(nv*3);
+  { const g=new THREE.Color(0x3a4052); for(let i=0;i<nv;i++){ baseNet[i*3]=g.r;baseNet[i*3+1]=g.g;baseNet[i*3+2]=g.b; }
+    Object.entries(netOf).forEach(([id,n])=>{ const c=new THREE.Color(NETCOL[n]); (regVerts[id]||[]).forEach(i=>{ baseNet[i*3]=c.r;baseNet[i*3+1]=c.g;baseNet[i*3+2]=c.b; }); }); }
   cur.set(base);
   geo.setAttribute("color",new THREE.BufferAttribute(cur,3));
   const cutPlane=new THREE.Plane(new THREE.Vector3(1,0,0),0);
@@ -113,7 +118,7 @@ export async function mount(container, opts){
   // ---------- subcortical meshes
   const subMeshes=[]; const regMeshes={};
   const subMats=[];
-  function mkMat(r){ const m=new THREE.MeshStandardMaterial({color:KINDCOL[r.kind],roughness:.4,emissive:KINDCOL[r.kind],emissiveIntensity:.15,clippingPlanes:[]}); subMats.push(m); return m; }
+  function mkMat(r){ const m=new THREE.MeshStandardMaterial({color:KINDCOL[r.kind],roughness:.4,emissive:KINDCOL[r.kind],emissiveIntensity:.15,clippingPlanes:[],depthWrite:!(r.alpha<1)}); subMats.push(m); return m; }
   function addMesh(r,g,mat){ const m=new THREE.Mesh(g,mat); m.userData.reg=r.id; scene.add(m); subMeshes.push(m); (regMeshes[r.id]=regMeshes[r.id]||[]).push(m); return m; }
   function ell(r,s,mirror){
     const g=new THREE.SphereGeometry(1,28,20);
@@ -158,7 +163,7 @@ export async function mount(container, opts){
   });
 
   // ---------- state & helpers
-  const state={sel:null,sys:null,cortexMode:"solid",cutLeft:false,spin:false,hover:null};
+  const state={mode:"regions",sel:null,sys:null,cortexMode:"solid",cutLeft:false,spin:false,hover:null};
   const lineGroup=new THREE.Group(); scene.add(lineGroup);
   const pulses=[];
   function clearLines(){ while(lineGroup.children.length){ const o=lineGroup.children.pop(); o.geometry&&o.geometry.dispose(); } pulses.length=0; }
@@ -198,9 +203,9 @@ export async function mount(container, opts){
     if(state.sel) set(state.sel,white,.55);
     if(state.hover&&state.hover!==state.sel) set(state.hover,white,.35);
     geo.attributes.color.needsUpdate=true;
-    subMeshes.forEach(m=>{ const id=m.userData.reg; const mat=m.material; mat.emissiveIntensity=.15; mat.color.setHex(KINDCOL[byId[id].kind]); mat.opacity=1; mat.transparent=false;
-      if(dim && !hi.has(id)){ mat.transparent=true; mat.opacity=.25; }
-      if(id===state.sel){ mat.emissive.setHex(0xffffff); mat.emissiveIntensity=.6; } else if(hi.has(id)){ mat.emissive.setHex(0xffd24a); mat.emissiveIntensity=.55; } else { mat.emissive.setHex(KINDCOL[byId[id].kind]); }
+    subMeshes.forEach(m=>{ const id=m.userData.reg; const mat=m.material; const al=byId[id].alpha||1; const kc=state.mode==='networks'?(netOf[id]?NETCOL[netOf[id]]:0x3a4052):KINDCOL[byId[id].kind]; mat.emissiveIntensity=.15; mat.color.setHex(kc); mat.opacity=al; mat.transparent=al<1;
+      if(dim && !hi.has(id)){ mat.transparent=true; mat.opacity=Math.min(al,.25); }
+      if(id===state.sel){ mat.emissive.setHex(0xffffff); mat.emissiveIntensity=.6; } else if(hi.has(id)){ mat.emissive.setHex(0xffd24a); mat.emissiveIntensity=.55; } else { mat.emissive.setHex(kc); }
       if(id===state.hover&&id!==state.sel){ mat.emissive.setHex(0xffffff); mat.emissiveIntensity=.4; }
     });
   }
@@ -211,6 +216,7 @@ export async function mount(container, opts){
   function refreshLines(){
     clearLines();
     if(state.sys){ const s=sysById[state.sys]; s.links.forEach(([a,b,lab])=>drawLink(a,b,new THREE.Color(s.color),lab)); }
+    else if(state.mode==="networks"&&!state.sel){ NETS.forEach(n=>sysById[n].links.forEach(([a,b])=>drawLink(a,b,NETCOL[n]))); }
     else if(state.sel){ linksOf(state.sel).forEach(l=>drawLink(state.sel,l.other,l.dir==="out"?0xffd24a:0x6bd0ff,l.label)); }
   }
   function openNote(p){ if(!p) return; app.workspace.openLinkText(p,"",false); }
@@ -286,13 +292,14 @@ export async function mount(container, opts){
   // ---------- toolbar
   const mkBtn=(label,fn)=>{ const b=document.createElement("button"); b.textContent=label; b.addEventListener("click",()=>fn(b)); bar.appendChild(b); return b; };
   const modes=["solid","glass","hidden"], mb=mkBtn("Cortex: solid",()=>{ state.cortexMode=modes[(modes.indexOf(state.cortexMode)+1)%3]; mb.textContent="Cortex: "+state.cortexMode; applyMode(); });
-  const colb=mkBtn("Colour: regions",()=>{ state.thick=!state.thick; colb.textContent="Colour: "+(state.thick?"thickness":"regions"); base.set(state.thick?baseThick:baseReg); legend.style.display=state.thick?"block":"none"; paint(); });
-  const legend=document.createElement("div"); legend.className="b3d-hint"; legend.style.cssText="left:auto;right:10px;display:none"; legend.innerHTML='cortical thickness <span style="display:inline-block;width:90px;height:8px;vertical-align:middle;background:linear-gradient(90deg,#450054,#3b5189,#218f8c,#5eca61,#fde724)"></span> 1 to 6 mm'; view.appendChild(legend);
+  const colb=mkBtn("Colour: regions",()=>{ const order=["regions","thickness","networks"]; state.mode=order[(order.indexOf(state.mode)+1)%3]; colb.textContent="Colour: "+state.mode; base.set(state.mode==="thickness"?baseThick:state.mode==="networks"?baseNet:baseReg); legend.innerHTML=legendHtml(); legend.style.display=state.mode==="regions"?"none":"block"; refresh(); });
+  const legendHtml=()=>state.mode==="thickness"?'cortical thickness <span style="display:inline-block;width:90px;height:8px;vertical-align:middle;background:linear-gradient(90deg,#450054,#3b5189,#218f8c,#5eca61,#fde724)"></span> 1 to 6 mm':'<span style="color:#a06bff">&#9632;</span> default mode &nbsp; <span style="color:#ff7a59">&#9632;</span> salience &nbsp; <span style="color:#4aa3ff">&#9632;</span> central executive &nbsp; <span style="color:#6b7388">&#9632;</span> other';
+  const legend=document.createElement("div"); legend.className="b3d-hint"; legend.style.cssText="left:auto;right:10px;display:none"; view.appendChild(legend);
   const cb=mkBtn("Cut left side",()=>{ state.cutLeft=!state.cutLeft; cb.classList.toggle("on",state.cutLeft); applyMode(); });
   const sb=mkBtn("Spin",()=>{ state.spin=!state.spin; sb.classList.toggle("on",state.spin); });
   const views={Left:[-1,0,0.12],Right:[1,0,0.12],Top:[0,-.001,1],Front:[0,1,0.1],Back:[0,-1,0.1]};
   Object.entries(views).forEach(([n,v])=>mkBtn(n,()=>{ const d=new THREE.Vector3(...v).normalize().multiplyScalar(340); camera.position.copy(target).add(d); controls.update(); }));
-  mkBtn("Reset",()=>{ state.sel=null; state.sys=null; cb.classList.remove("on"); state.cutLeft=false; state.cortexMode="solid"; mb.textContent="Cortex: solid"; camera.position.copy(target).add(new THREE.Vector3(-300,120,90)); controls.target.copy(target); applyMode(); refresh(); });
+  mkBtn("Reset",()=>{ state.sel=null; state.sys=null; cb.classList.remove("on"); state.cutLeft=false; state.cortexMode="solid"; mb.textContent="Cortex: solid"; state.mode="networks"; colb.click(); camera.position.copy(target).add(new THREE.Vector3(-300,120,90)); controls.target.copy(target); applyMode(); refresh(); });
   function applyMode(){
     const m=state.cortexMode; cortex.visible=m!=="hidden"; cortexMat.opacity=m==="glass"?.22:1; cortexMat.depthWrite=m!=="glass";
     const cl=state.cutLeft?[cutPlane]:[]; cortexMat.clippingPlanes=cl; subMats.forEach(x=>x.clippingPlanes=cl); cortexMat.needsUpdate=true; subMats.forEach(x=>x.needsUpdate=true);
@@ -309,7 +316,7 @@ export async function mount(container, opts){
     // subcortical first (they sit inside the cortex)
     const subHits=ray.intersectObjects(subMeshes,false).filter(ok);
     const cortexHits=cortex.visible?ray.intersectObject(cortex,false).filter(ok):[];
-    if(subHits.length&&(state.cortexMode!=="solid"||!cortexHits.length||subHits[0].distance<cortexHits[0].distance)) return subHits[0].object.userData.reg;
+    if(subHits.length&&(state.cortexMode!=="solid"||!cortexHits.length||subHits[0].distance<cortexHits[0].distance)){ const near=subHits.filter(h=>h.distance<subHits[0].distance+40); const sm=near.find(h=>byId[h.object.userData.reg].small); return (sm||subHits[0]).object.userData.reg; }
     if(cortexHits.length){ const f=cortexHits[0].face; const r=labToReg[lab[f.a]]||labToReg[lab[f.b]]||labToReg[lab[f.c]]; return r; }
     return null;
   }

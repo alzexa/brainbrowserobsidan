@@ -221,6 +221,8 @@
 "shape": null,
 "blurb": null,
 "hue": 222,
+"small": false,
+"alpha": 1,
 "own": true
 },
 {
@@ -238,6 +240,8 @@
 "shape": null,
 "blurb": null,
 "hue": 205,
+"small": false,
+"alpha": 1,
 "own": true
 },
 {
@@ -261,6 +265,8 @@
 "shape": null,
 "blurb": null,
 "hue": 238,
+"small": false,
+"alpha": 1,
 "own": true
 },
 {
@@ -278,6 +284,8 @@
 "shape": null,
 "blurb": "Frontal lobe: speech production (Broca's area, usually left). Also stops actions (response inhibition). From the lobes card on your canvas.",
 "hue": 252,
+"small": false,
+"alpha": 1,
 "own": false,
 "extra": [
 "506ccf4dc7b13b25"
@@ -300,6 +308,8 @@
 "shape": null,
 "blurb": "Frontal lobe: planning and sending movement (precentral gyrus, supplementary motor area, paracentral lobule). Receives the loop back from the basal ganglia via the thalamus. From the lobes card on your canvas.",
 "hue": 195,
+"small": false,
+"alpha": 1,
 "own": false,
 "extra": [
 "506ccf4dc7b13b25"
@@ -318,6 +328,8 @@
 "shape": null,
 "blurb": "Parietal lobe: body sense (touch, position). The insula then turns body signals into felt states. From the lobes card on your canvas.",
 "hue": 185,
+"small": false,
+"alpha": 1,
 "own": false,
 "extra": [
 "506ccf4dc7b13b25"
@@ -340,6 +352,8 @@
 "shape": null,
 "blurb": "Parietal lobe: space, where things are, attention. Together with the dorsolateral PFC it forms the **central executive network**. From the lobes and networks cards on your canvas.",
 "hue": 262,
+"small": false,
+"alpha": 1,
 "own": false,
 "extra": [
 "506ccf4dc7b13b25"
@@ -358,6 +372,8 @@
 "shape": null,
 "blurb": "Parietal lobe: a node of the **default mode network** (Raichle 2001): thinking about yourself and others, remembering, imagining the future. Also reading and language (left).",
 "hue": 275,
+"small": false,
+"alpha": 1,
 "own": false,
 "extra": [
 "506ccf4dc7b13b25"
@@ -378,6 +394,8 @@
 "shape": null,
 "blurb": "Inner wall of the parietal lobe: a hub of the **default mode network** (inward thinking, memory, mind-wandering). Cut away the left hemisphere to see it.",
 "hue": 288,
+"small": false,
+"alpha": 1,
 "own": false,
 "extra": [
 "506ccf4dc7b13b25"
@@ -398,6 +416,8 @@
 "shape": null,
 "blurb": null,
 "hue": 170,
+"small": false,
+"alpha": 1,
 "own": true
 },
 {
@@ -413,6 +433,8 @@
 "shape": null,
 "blurb": null,
 "hue": 160,
+"small": false,
+"alpha": 1,
 "own": false
 },
 {
@@ -430,6 +452,8 @@
 "shape": null,
 "blurb": "Temporal lobe: hearing and language understanding (Wernicke's area, usually left). From the lobes card on your canvas.",
 "hue": 215,
+"small": false,
+"alpha": 1,
 "own": false,
 "extra": [
 "506ccf4dc7b13b25"
@@ -454,6 +478,8 @@
 "shape": null,
 "blurb": "Temporal lobe: faces, objects, meaning and word knowledge. Its inner side holds the amygdala and hippocampus. From the lobes card on your canvas.",
 "hue": 230,
+"small": false,
+"alpha": 1,
 "own": false,
 "extra": [
 "506ccf4dc7b13b25"
@@ -472,6 +498,8 @@
 "shape": null,
 "blurb": "Underside of the temporal lobe: faces and the visual word form area (reading). A reading network region in dyslexia research.",
 "hue": 245,
+"small": false,
+"alpha": 1,
 "own": false,
 "extra": [
 "506ccf4dc7b13b25"
@@ -490,6 +518,8 @@
 "shape": null,
 "blurb": "Inner temporal lobe, the gateway between cortex and hippocampus: context and scenes. Feeds the hippocampus that writes episodic memory.",
 "hue": 180,
+"small": false,
+"alpha": 1,
 "own": false,
 "extra": [
 "506ccf4dc7b13b25"
@@ -518,6 +548,8 @@
 "shape": null,
 "blurb": "Occipital lobe: vision. Everything you see is processed here after the thalamus relays it. From the lobes card on your canvas.",
 "hue": 200,
+"small": false,
+"alpha": 1,
 "own": false,
 "extra": [
 "506ccf4dc7b13b25"
@@ -551,6 +583,8 @@
 },
 "blurb": null,
 "hue": null,
+"small": false,
+"alpha": 1,
 "own": false
 },
 {
@@ -581,6 +615,8 @@
 },
 "blurb": null,
 "hue": null,
+"small": true,
+"alpha": 1,
 "own": true
 },
 {
@@ -611,6 +647,8 @@
 },
 "blurb": null,
 "hue": null,
+"small": true,
+"alpha": 1,
 "own": false
 },
 {
@@ -641,6 +679,8 @@
 },
 "blurb": null,
 "hue": null,
+"small": false,
+"alpha": 1,
 "own": false
 },
 {
@@ -671,6 +711,8 @@
 },
 "blurb": null,
 "hue": null,
+"small": false,
+"alpha": 1,
 "own": false
 },
 {
@@ -744,6 +786,8 @@
 },
 "blurb": null,
 "hue": null,
+"small": false,
+"alpha": 1,
 "own": false
 },
 {
@@ -774,6 +818,8 @@
 },
 "blurb": null,
 "hue": null,
+"small": true,
+"alpha": 1,
 "own": false
 },
 {
@@ -804,6 +850,8 @@
 },
 "blurb": null,
 "hue": null,
+"small": true,
+"alpha": 1,
 "own": false
 },
 {
@@ -834,6 +882,8 @@
 },
 "blurb": null,
 "hue": null,
+"small": true,
+"alpha": 1,
 "own": false
 },
 {
@@ -864,6 +914,8 @@
 },
 "blurb": null,
 "hue": null,
+"small": true,
+"alpha": 1,
 "own": false
 },
 {
@@ -877,13 +929,13 @@
 "type": "ellipsoid",
 "c": [
 0,
--30,
--6
+-33,
+-9
 ],
 "r": [
 4,
-5,
-5
+4,
+4.5
 ],
 "mirror": false,
 "rot": [
@@ -894,6 +946,8 @@
 },
 "blurb": null,
 "hue": null,
+"small": true,
+"alpha": 1,
 "own": false
 },
 {
@@ -924,6 +978,8 @@
 },
 "blurb": null,
 "hue": null,
+"small": false,
+"alpha": 0.5,
 "own": false
 },
 {
@@ -937,12 +993,12 @@
 "type": "ellipsoid",
 "c": [
 5,
--38,
--30
+-37,
+-26
 ],
 "r": [
-3.5,
-3.5,
+2.6,
+2.6,
 5
 ],
 "mirror": true,
@@ -954,6 +1010,8 @@
 },
 "blurb": null,
 "hue": null,
+"small": true,
+"alpha": 1,
 "own": false
 },
 {
@@ -967,23 +1025,25 @@
 "type": "ellipsoid",
 "c": [
 0,
--21,
--40
+-30,
+-26
 ],
 "r": [
-2.8,
-2.8,
-14
+2.2,
+3,
+15
 ],
 "mirror": false,
 "rot": [
-0.2,
+0,
 0,
 0
 ]
 },
 "blurb": null,
 "hue": null,
+"small": true,
+"alpha": 1,
 "own": false
 },
 {
@@ -1014,6 +1074,8 @@
 },
 "blurb": null,
 "hue": null,
+"small": false,
+"alpha": 1,
 "own": false
 },
 {
@@ -1061,6 +1123,8 @@
 },
 "blurb": null,
 "hue": null,
+"small": false,
+"alpha": 1,
 "own": false
 }
 ],
