@@ -92,6 +92,14 @@
 "title": "Corpus callosum",
 "text": "The left-right bridge; see the overview card. Damage or surgical cutting (\"split brain\") shows how much the two halves normally share. ✅"
 },
+"a35e3b2a467688fe": {
+"title": "Melatonin",
+"text": "Released by the pineal gland when it's dark, under SCN control. A **\"it is night\"** timing signal, not a strong sleeping pill. Light, especially bright light in the evening, suppresses it. ✅\n**Your notes:** [[50 Knowledge/Melatonine|Melatonine]], [[50 Knowledge/Sunlight|Sunlight]]"
+},
+"480fe4bbf2692914": {
+"title": "Acetylcholine",
+"text": "**From:** basal forebrain, brainstem; also every muscle and the vagus.\n**Does:** attention, encoding new memories, REM sleep. Nicotine mimics it at nicotinic receptors; Alzheimer's drugs boost it. ✅\n**Your notes:** [[50 Knowledge/Nicotine|Nicotine]]"
+},
 "a7a9f461f27cef25": {
 "title": "Prefrontal cortex (PFC)",
 "text": "**Where:** the front of the frontal lobe.\n**Does:** executive control: keeping goals in mind, holding back impulses, switching strategy, planning.\n**Chemicals:** glutamate and GABA; tuned by **dopamine** and **noradrenaline** on an inverted U: too little (tired, bored) or too much (stressed) and it goes \"offline\" (Arnsten 2009). ✅\n**Goes wrong:** stress, sleep loss, ADHD (catecholamine signalling), depression, addiction (weaker control over cue-driven wanting).\n**Your notes:** [[50 Knowledge/Prefrontal Cortex|Prefrontal Cortex]], [[50 Knowledge/Guide to Improve Brain|Guide to Improve Brain]], [[50 Knowledge/Focus - MOC|Focus - MOC]]"
@@ -152,10 +160,6 @@
 "title": "Adenosine",
 "text": "Builds up from energy use while you're awake = **sleep pressure**; cleared during sleep. **Caffeine** blocks its receptors: it hides tiredness, it doesn't remove it. Caffeine's half-life is ~5 h (range 2–10). ✅\n**Your notes:** [[50 Knowledge/Caffeine|Caffeine]], [[40 Life/Experiments/Sleep - caffeine before 10|Sleep - caffeine before 10]]"
 },
-"a35e3b2a467688fe": {
-"title": "Melatonin",
-"text": "Released by the pineal gland when it's dark, under SCN control. A **\"it is night\"** timing signal, not a strong sleeping pill. Light, especially bright light in the evening, suppresses it. ✅\n**Your notes:** [[50 Knowledge/Melatonine|Melatonine]], [[50 Knowledge/Sunlight|Sunlight]]"
-},
 "2be478bdc67c284b": {
 "title": "Vagus nerve and gut-brain axis",
 "text": "- About **80% of vagus fibers carry signals from body to brain** (heart, lungs, gut) into the brainstem (nucleus of the solitary tract), then on to hypothalamus, amygdala and insula. ✅\n- The other 20% calm the heart and drive digestion (\"rest and digest\").\n- Slow breathing with long exhales raises heart rate variability, a marker of vagal activity. ✅\n- Gut microbes signal through the vagus, immune system and metabolites (Cryan et al. 2019); human cause-and-effect evidence is still early. 🟡\n- Polyvagal theory is popular in therapy, but its specific anatomy claims are disputed. 🟡\n**Your notes:** [[50 Knowledge/Gut-Microbiome|Gut-Microbiome]], [[50 Knowledge/Breath Work|Breath Work]], [[50 Knowledge/Breathing|Breathing]]"
@@ -203,6 +207,30 @@
 "9dfabf3284343f58": {
 "title": "Synaptic plasticity and LTP",
 "text": "\"Cells that fire together wire together\" (Hebb 1949). **Long-term potentiation** was found in the hippocampus (Bliss & Lømo 1973): the NMDA receptor detects that two cells fire together, calcium flows in, and the synapse adds receptors and gets stronger. **LTD** weakens unused links. ✅\nStrongest with: repetition, attention, emotion, and **sleep** afterwards."
+},
+"0d209c659733d4fd": {
+"title": "Attention networks (Corbetta & Shulman 2002)",
+"text": "- **Dorsal (top-down):** frontal eye fields + intraparietal sulcus. You choose where to look. ✅\n- **Ventral (bottom-up):** right temporoparietal junction + ventral frontal cortex. Interrupts you for something unexpected and relevant. ✅\n🔸 Notifications are built to trigger the ventral system; removing them protects the dorsal one.\n**Your notes:** [[50 Knowledge/Attention Economy|Attention Economy]], [[50 Knowledge/Have less you ignore, so you can focus more!|Have less you ignore, so you can focus more!]]"
+},
+"dd1a17961e96a609": {
+"title": "Dyslexia and ADHD",
+"text": "**Dyslexia:** reading borrows a left-hemisphere network (visual word form area + temporoparietal sound processing). Dyslexia mainly shows differences in **phonological** processing; it says nothing about intelligence. ✅\n**ADHD:** comes up in your coaching notes. Science links it to prefrontal–striatal dopamine and noradrenaline signalling, which fits \"interest-based\" attention. 🟡 Diagnosis and medication are a question for a clinician.\n**Your notes:** [[50 Knowledge/Dyslexia|Dyslexia]], [[50 Knowledge/Full Guide to reading - from a dyslexic|Full Guide to reading - from a dyslexic]], [[50 Knowledge/Intrest vs Importance based Nervoussystem|Intrest vs Importance based Nervoussystem]], [[20 Projects/Repos/planning-for-dyslexic-|planning-for-dyslexic-]], [[40 Life/Mental health/HG Coaching|HG Coaching]]"
+},
+"e1b71016ae36091c": {
+"title": "Endorphins (the body's opioids)",
+"text": "β-endorphin, enkephalins, dynorphin. Pain relief, the \"liking\" part of reward, social bonding. Dynorphin does the opposite: low mood during withdrawal. ✅\nRunner's high may be more endocannabinoid than endorphin (Fuss et al. 2015, mice). 🟡"
+},
+"3161f9ba9b8726c2": {
+"title": "Oxytocin",
+"text": "**Made** in the hypothalamus, released by the pituitary and inside the brain. Birth, nursing, bonding, trust. It makes social cues more salient, good **and** bad. ✅\nMany nasal-spray \"trust\" findings did not replicate well (Walum et al. 2016). 🟡"
+},
+"4a954649a826c8d6": {
+"title": "Endocannabinoids (and THC)",
+"text": "Anandamide and 2-AG are released on demand and travel **backwards** across the synapse to turn down input. ✅\nTHC hits the same **CB1** receptors harder and longer. Daily use lowers CB1 receptor numbers; they recover after about 4 weeks without use (Hirvonen et al. 2012). ✅\n**Your notes:** [[70 Maps/Canvas/STOPPEN MET BLOWEN.canvas|STOPPEN MET BLOWEN]], [[60 Sources/Readwise/Articles/Cannabis Brain Damage Reversible in Adults|Cannabis Brain Damage Reversible in Adults]]"
+},
+"1676b46b78d91a99": {
+"title": "Cannabis",
+"text": "THC works on CB1 receptors (green card). Daily use lowers them → tolerance; stopping brings irritability, poor sleep and vivid dreams that peak in the first week and mostly settle within ~2–4 weeks. ✅ CB1 levels recover in about a month (Hirvonen 2012). ✅\n🔸 Those first two weeks are the hard part, not a sign it isn't working.\n**Your notes:** [[70 Maps/Canvas/STOPPEN MET BLOWEN.canvas|STOPPEN MET BLOWEN]], [[40 Life/Health/Training & Health/Habit Change/Kan ik zelf stoppen of minderen met blowen?|Kan ik zelf stoppen of minderen met blowen?]], [[60 Sources/Readwise/Articles/Use of Marijuana Effect on Brain Health A Scientific Statement From the American Heart Association|Use of Marijuana Effect on Brain Health A Scientific Statement From the American Heart Association]], [[60 Sources/Readwise/Articles/Brain Imaging to Understand Adolescent Cannabis Recovery|Brain Imaging to Understand Adolescent Cannabis Recovery]], [[50 Knowledge/My Addictions|My Addictions]]"
 }
 },
 "regions": [
@@ -425,7 +453,7 @@
 "name": "Insula",
 "kind": "blue",
 "card": "c98504418f08ce99",
-"note": "50 Knowledge/Mindfulness",
+"note": "50 Knowledge/Insula",
 "atlas": [
 29,
 30
@@ -435,7 +463,7 @@
 "hue": 160,
 "small": false,
 "alpha": 1,
-"own": false
+"own": true
 },
 {
 "id": "auditory",
@@ -560,7 +588,7 @@
 "name": "Thalamus",
 "kind": "grey",
 "card": "df9fcb6fe7d5e075",
-"note": "50 Knowledge/The Brain & Neuroscience",
+"note": "50 Knowledge/Thalamus",
 "atlas": null,
 "shape": {
 "type": "ellipsoid",
@@ -585,7 +613,7 @@
 "hue": null,
 "small": false,
 "alpha": 1,
-"own": false
+"own": true
 },
 {
 "id": "hypothalamus",
@@ -624,7 +652,7 @@
 "name": "Pituitary gland",
 "kind": "red",
 "card": "1bf39f542b9bd6fc",
-"note": "50 Knowledge/HPA axis - (hypothalamic-pituitary-adrenal)",
+"note": "50 Knowledge/Pituitary gland",
 "atlas": null,
 "shape": {
 "type": "ellipsoid",
@@ -649,14 +677,14 @@
 "hue": null,
 "small": true,
 "alpha": 1,
-"own": false
+"own": true
 },
 {
 "id": "amygdala",
 "name": "Amygdala",
 "kind": "red",
 "card": "ffec8a31aa46e1f4",
-"note": "40 Life/Mental health/Anxiety",
+"note": "50 Knowledge/Amygdala",
 "atlas": null,
 "shape": {
 "type": "ellipsoid",
@@ -681,14 +709,14 @@
 "hue": null,
 "small": false,
 "alpha": 1,
-"own": false
+"own": true
 },
 {
 "id": "hippocampus",
 "name": "Hippocampus",
 "kind": "red",
 "card": "d0f94c83a5808387",
-"note": "50 Knowledge/Memory",
+"note": "50 Knowledge/Hippocampus",
 "atlas": null,
 "shape": {
 "type": "ellipsoid",
@@ -713,14 +741,14 @@
 "hue": null,
 "small": false,
 "alpha": 1,
-"own": false
+"own": true
 },
 {
 "id": "bg",
 "name": "Basal ganglia (striatum and pallidum)",
 "kind": "orange",
 "card": "2b2aa97050674312",
-"note": "50 Knowledge/Habits",
+"note": "50 Knowledge/Basal ganglia",
 "atlas": null,
 "shape": {
 "type": "multi",
@@ -788,14 +816,14 @@
 "hue": null,
 "small": false,
 "alpha": 1,
-"own": false
+"own": true
 },
 {
 "id": "nacc",
 "name": "Nucleus accumbens (ventral striatum)",
 "kind": "orange",
 "card": "e36b693593e8b60c",
-"note": "50 Knowledge/Dopamine",
+"note": "50 Knowledge/Nucleus accumbens",
 "atlas": null,
 "shape": {
 "type": "ellipsoid",
@@ -820,14 +848,14 @@
 "hue": null,
 "small": true,
 "alpha": 1,
-"own": false
+"own": true
 },
 {
 "id": "vta",
 "name": "Ventral tegmental area (VTA)",
 "kind": "orange",
 "card": "acdfc47ea6033294",
-"note": "50 Knowledge/Dopamine",
+"note": "50 Knowledge/Ventral tegmental area",
 "atlas": null,
 "shape": {
 "type": "ellipsoid",
@@ -852,7 +880,7 @@
 "hue": null,
 "small": true,
 "alpha": 1,
-"own": false
+"own": true
 },
 {
 "id": "sn",
@@ -987,7 +1015,7 @@
 "name": "Locus coeruleus",
 "kind": "grey",
 "card": "58360d752de2421c",
-"note": "50 Knowledge/Stress",
+"note": "50 Knowledge/Locus coeruleus",
 "atlas": null,
 "shape": {
 "type": "ellipsoid",
@@ -1012,14 +1040,14 @@
 "hue": null,
 "small": true,
 "alpha": 1,
-"own": false
+"own": true
 },
 {
 "id": "raphe",
 "name": "Raphe nuclei",
 "kind": "grey",
 "card": "be76698c95c3f9ea",
-"note": "50 Knowledge/Depression",
+"note": "50 Knowledge/Serotonin",
 "atlas": null,
 "shape": {
 "type": "ellipsoid",
@@ -1044,7 +1072,7 @@
 "hue": null,
 "small": true,
 "alpha": 1,
-"own": false
+"own": true
 },
 {
 "id": "cerebellum",
@@ -1126,6 +1154,70 @@
 "small": false,
 "alpha": 1,
 "own": false
+},
+{
+"id": "pineal",
+"name": "Pineal gland",
+"kind": "grey",
+"card": "a35e3b2a467688fe",
+"note": "50 Knowledge/Melatonine",
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+0,
+-33,
+4
+],
+"r": [
+3.5,
+3.5,
+3.5
+],
+"mirror": false,
+"rot": [
+0,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null,
+"own": true,
+"small": true,
+"alpha": 1
+},
+{
+"id": "basal_forebrain",
+"name": "Basal forebrain (nucleus basalis)",
+"kind": "grey",
+"card": "480fe4bbf2692914",
+"note": null,
+"atlas": null,
+"shape": {
+"type": "ellipsoid",
+"c": [
+12,
+4,
+-9
+],
+"r": [
+6,
+5,
+3.5
+],
+"mirror": true,
+"rot": [
+0,
+0,
+0
+]
+},
+"blurb": null,
+"hue": null,
+"own": false,
+"small": true,
+"alpha": 1
 }
 ],
 "groups": [
@@ -1142,6 +1234,11 @@
 }
 ],
 "links": [
+{
+"a": "hypothalamus",
+"b": "pineal",
+"label": "SCN → pineal (night signal)"
+},
 {
 "a": "vta",
 "b": "nacc",
@@ -1565,12 +1662,18 @@
 ],
 "members": [
 "hypothalamus",
+"pineal",
 "thalamus",
 "brainstem",
 "raphe",
 "lc"
 ],
 "links": [
+[
+"hypothalamus",
+"pineal",
+"SCN → pineal"
+],
 [
 "hypothalamus",
 "brainstem",
@@ -1823,6 +1926,203 @@
 ]
 ],
 "color": "#ffd24a"
+},
+{
+"id": "attention",
+"name": "Attention networks",
+"kind": "network",
+"cards": [
+"0d209c659733d4fd"
+],
+"members": [
+"parietal",
+"motor",
+"angular",
+"broca",
+"insula"
+],
+"links": [
+[
+"parietal",
+"motor",
+"dorsal (top-down): frontal eye fields + intraparietal sulcus (approximate)"
+],
+[
+"angular",
+"broca",
+"ventral (bottom-up): right temporoparietal junction + ventral frontal cortex (approximate)"
+],
+[
+"insula",
+"angular",
+"interrupts you"
+]
+],
+"color": "#a06bff"
+},
+{
+"id": "reading",
+"name": "Reading and dyslexia",
+"kind": "network",
+"cards": [
+"dd1a17961e96a609"
+],
+"members": [
+"fusiform",
+"auditory",
+"angular",
+"broca",
+"dlpfc"
+],
+"links": [
+[
+"fusiform",
+"auditory",
+"visual word form to sound"
+],
+[
+"auditory",
+"angular",
+""
+],
+[
+"angular",
+"broca",
+"left hemisphere reading loop"
+]
+],
+"color": "#a06bff"
+},
+{
+"id": "acetylcholine",
+"name": "Acetylcholine",
+"kind": "chemical",
+"cards": [
+"480fe4bbf2692914"
+],
+"members": [
+"basal_forebrain",
+"hippocampus",
+"pfc",
+"brainstem"
+],
+"links": [
+[
+"basal_forebrain",
+"pfc",
+"attention"
+],
+[
+"basal_forebrain",
+"hippocampus",
+"encoding memories"
+],
+[
+"brainstem",
+"thalamus",
+"arousal, REM"
+]
+],
+"color": "#3fc57a"
+},
+{
+"id": "endorphins",
+"name": "Endorphins, the body's opioids",
+"kind": "chemical",
+"cards": [
+"e1b71016ae36091c"
+],
+"members": [
+"pag",
+"hypothalamus",
+"pituitary",
+"nacc",
+"amygdala"
+],
+"links": [
+[
+"pag",
+"hypothalamus",
+"pain relief"
+],
+[
+"hypothalamus",
+"pituitary",
+"β-endorphin"
+],
+[
+"nacc",
+"pag",
+"liking"
+]
+],
+"color": "#3fc57a"
+},
+{
+"id": "oxytocin",
+"name": "Oxytocin",
+"kind": "chemical",
+"cards": [
+"3161f9ba9b8726c2"
+],
+"members": [
+"hypothalamus",
+"pituitary",
+"amygdala",
+"nacc"
+],
+"links": [
+[
+"hypothalamus",
+"pituitary",
+"made here, released there"
+],
+[
+"hypothalamus",
+"amygdala",
+"social cues"
+],
+[
+"hypothalamus",
+"nacc",
+"bonding"
+]
+],
+"color": "#3fc57a"
+},
+{
+"id": "endocannabinoid",
+"name": "Endocannabinoids (and THC)",
+"kind": "chemical",
+"cards": [
+"4a954649a826c8d6",
+"1676b46b78d91a99"
+],
+"members": [
+"hippocampus",
+"amygdala",
+"bg",
+"cerebellum",
+"pfc"
+],
+"links": [
+[
+"hippocampus",
+"pfc",
+"CB1 receptors, turn down input"
+],
+[
+"amygdala",
+"hippocampus",
+""
+],
+[
+"bg",
+"cerebellum",
+""
+]
+],
+"color": "#3fc57a"
 }
 ],
 "legend": [

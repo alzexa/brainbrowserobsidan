@@ -65,17 +65,22 @@ reg("raphe","Raphe nuclei",GREY,"be76698c95c3f9ea","50 Knowledge/Depression",sha
 reg("cerebellum","Cerebellum",GREY,"ea28bba30e1c0689","50 Knowledge/The Brain & Neuroscience",shape=E([0,-68,-33],[46,34,21],False))
 reg("callosum","Corpus callosum",GREY,"6eec4e18c0bca3fd","50 Knowledge/The Brain & Neuroscience",
     shape=dict(type="tube",pts=[[0,32,0],[0,26,13],[0,10,24],[0,-8,26],[0,-26,22],[0,-38,9]],radius=3.2))
-SMALL={'lc','raphe','pag','vta','sn','habenula','nacc','pituitary','hypothalamus'}
+SMALL={'pineal','basal_forebrain','lc','raphe','pag','vta','sn','habenula','nacc','pituitary','hypothalamus'}
 for r in R:
     r['small']=r['id'] in SMALL
     r['alpha']=0.5 if r['id']=='brainstem' else 1
-OWN={'dlpfc','vmpfc','ofc','acc','hypothalamus'}
+NOTE={'amygdala':'50 Knowledge/Amygdala','hippocampus':'50 Knowledge/Hippocampus','insula':'50 Knowledge/Insula','bg':'50 Knowledge/Basal ganglia','nacc':'50 Knowledge/Nucleus accumbens','vta':'50 Knowledge/Ventral tegmental area','thalamus':'50 Knowledge/Thalamus','pituitary':'50 Knowledge/Pituitary gland','lc':'50 Knowledge/Locus coeruleus','raphe':'50 Knowledge/Serotonin','pineal':'60 Sources/Readwise/Merged from 50 Knowledge (10 Dec 2026)/Melatonine' if False else '50 Knowledge/Melatonine','basal_forebrain':None}
+for r in R:
+    if NOTE.get(r['id']): r['note']=NOTE[r['id']]
+OWN={'dlpfc','vmpfc','ofc','acc','hypothalamus','amygdala','hippocampus','insula','bg','nacc','vta','thalamus','pituitary','lc','raphe','pineal'}
 for r in R: r['own']=r['id'] in OWN
+reg("pineal","Pineal gland",GREY,"a35e3b2a467688fe","50 Knowledge/Melatonine",shape=E([0,-33,4],[3.5,3.5,3.5],False))
+reg("basal_forebrain","Basal forebrain (nucleus basalis)",GREY,"480fe4bbf2692914",None,shape=E([12,4,-9],[6,5,3.5]))
 for r in R:
     if r['blurb'] and not r['card']: r['extra']=[USE_LOBE] if r['kind']==BLUE else []
 GROUPS=[dict(id="pfc",name="Prefrontal cortex (PFC)",members=["dlpfc","vmpfc","ofc"],card=use("a7a9f461f27cef25"),note="50 Knowledge/Prefrontal Cortex")]
-cardreg={"4766821ed411affb":"dlpfc","536240ca50745d77":"vmpfc","caf5a98738b98df8":"ofc","9c7ac1ca04ddeeab":"acc","c98504418f08ce99":"insula","ffec8a31aa46e1f4":"amygdala","d0f94c83a5808387":"hippocampus","afd76bd08258c665":"hypothalamus","1bf39f542b9bd6fc":"pituitary","541a931ea9c38c54":"pag","fd97cf4cf3058345":"habenula","acdfc47ea6033294":"vta","cce14d87fa176afc":"sn","e36b693593e8b60c":"nacc","2b2aa97050674312":"bg","df9fcb6fe7d5e075":"thalamus","caf5e7b204ab5885":"brainstem","58360d752de2421c":"lc","be76698c95c3f9ea":"raphe","ea28bba30e1c0689":"cerebellum","a7a9f461f27cef25":"pfc"}
-LINKS=[]
+cardreg={"a35e3b2a467688fe":"pineal","480fe4bbf2692914":"basal_forebrain","4766821ed411affb":"dlpfc","536240ca50745d77":"vmpfc","caf5a98738b98df8":"ofc","9c7ac1ca04ddeeab":"acc","c98504418f08ce99":"insula","ffec8a31aa46e1f4":"amygdala","d0f94c83a5808387":"hippocampus","afd76bd08258c665":"hypothalamus","1bf39f542b9bd6fc":"pituitary","541a931ea9c38c54":"pag","fd97cf4cf3058345":"habenula","acdfc47ea6033294":"vta","cce14d87fa176afc":"sn","e36b693593e8b60c":"nacc","2b2aa97050674312":"bg","df9fcb6fe7d5e075":"thalamus","caf5e7b204ab5885":"brainstem","58360d752de2421c":"lc","be76698c95c3f9ea":"raphe","ea28bba30e1c0689":"cerebellum","a7a9f461f27cef25":"pfc"}
+LINKS=[dict(a="hypothalamus",b="pineal",label="SCN → pineal (night signal)")]
 for e in d['edges']:
     a,b=cardreg.get(e['fromNode']),cardreg.get(e['toNode'])
     if a and b: LINKS.append(dict(a=a,b=b,label=e.get('label','')))
@@ -98,8 +103,8 @@ sysm("stress","Stress: HPA axis","circuit",["108589d0ff7a1ba2","ff1151d865b9a3ff
      [["amygdala","hypothalamus","threat"],["hypothalamus","pituitary","CRH"],["hippocampus","hypothalamus","switch off"],["amygdala","pag","freeze/flight"],["amygdala","lc","alarm"]],"#ff5c5c")
 sysm("emoreg","Emotion regulation circuit","circuit",["e1023c615131a324","3afddaef179ba660"],["vmpfc","dlpfc","amygdala","insula","brainstem"],
      [["vmpfc","amygdala","safe now"],["dlpfc","amygdala","reappraisal"],["amygdala","insula",""],["amygdala","brainstem","bottom-up alarm"]],"#ff5c5c")
-sysm("sleep","Sleep-wake circuits","circuit",["b806a698b89c3e80","e1a4af7398fc5898","a35e3b2a467688fe"],["hypothalamus","thalamus","brainstem","raphe","lc"],
-     [["hypothalamus","brainstem","flip-flop switch"],["brainstem","thalamus","arousal"],["hypothalamus","thalamus",""]],"#6bb6ff")
+sysm("sleep","Sleep-wake circuits","circuit",["b806a698b89c3e80","e1a4af7398fc5898","a35e3b2a467688fe"],["hypothalamus","pineal","thalamus","brainstem","raphe","lc"],
+     [["hypothalamus","pineal","SCN → pineal"],["hypothalamus","brainstem","flip-flop switch"],["brainstem","thalamus","arousal"],["hypothalamus","thalamus",""]],"#6bb6ff")
 sysm("vagus","Vagus nerve and gut-brain","circuit",["2be478bdc67c284b"],["brainstem","hypothalamus","amygdala","insula"],
      [["brainstem","hypothalamus","body to brain"],["brainstem","amygdala",""],["brainstem","insula",""]],"#6bb6ff")
 sysm("habit","Habit formation loop","life",["fc7cec807907b0ab","75dedd23b612b86b","0e1795f2d4a7f1f5"],["pfc","bg","nacc","vta"],
@@ -117,6 +122,20 @@ sysm("meditation","Meditation","life",["3b83e0a9773f0565"],["dlpfc","insula","ac
 sysm("memory","Sleep and memory","life",["47582cd878400cc3","9dfabf3284343f58"],["hippocampus","thalamus","pfc","amygdala"],
      [["hippocampus","pfc","replay in deep sleep"],["hippocampus","amygdala","context"]],"#ffd24a")
 
+sysm("attention","Attention networks","network",["0d209c659733d4fd"],["parietal","motor","angular","broca","insula"],
+     [["parietal","motor","dorsal (top-down): frontal eye fields + intraparietal sulcus (approximate)"],["angular","broca","ventral (bottom-up): right temporoparietal junction + ventral frontal cortex (approximate)"],["insula","angular","interrupts you"]],"#a06bff")
+sysm("reading","Reading and dyslexia","network",["dd1a17961e96a609"],["fusiform","auditory","angular","broca","dlpfc"],
+     [["fusiform","auditory","visual word form to sound"],["auditory","angular",""],["angular","broca","left hemisphere reading loop"]],"#a06bff")
+sysm("acetylcholine","Acetylcholine","chemical",["480fe4bbf2692914"],["basal_forebrain","hippocampus","pfc","brainstem"],
+     [["basal_forebrain","pfc","attention"],["basal_forebrain","hippocampus","encoding memories"],["brainstem","thalamus","arousal, REM"]],"#3fc57a")
+sysm("endorphins","Endorphins, the body's opioids","chemical",["e1b71016ae36091c"],["pag","hypothalamus","pituitary","nacc","amygdala"],
+     [["pag","hypothalamus","pain relief"],["hypothalamus","pituitary","β-endorphin"],["nacc","pag","liking"]],"#3fc57a")
+sysm("oxytocin","Oxytocin","chemical",["3161f9ba9b8726c2"],["hypothalamus","pituitary","amygdala","nacc"],
+     [["hypothalamus","pituitary","made here, released there"],["hypothalamus","amygdala","social cues"],["hypothalamus","nacc","bonding"]],"#3fc57a")
+sysm("endocannabinoid","Endocannabinoids (and THC)","chemical",["4a954649a826c8d6","1676b46b78d91a99"],["hippocampus","amygdala","bg","cerebellum","pfc"],
+     [["hippocampus","pfc","CB1 receptors, turn down input"],["amygdala","hippocampus",""],["bg","cerebellum",""]],"#3fc57a")
+for r in R:
+    r['own']=r['id'] in OWN; r['small']=r['id'] in SMALL; r['alpha']=0.5 if r['id']=='brainstem' else 1
 out=dict(cards=CARDS,regions=R,groups=GROUPS,links=LINKS,systems=SY,
   legend=[("blue","Cortex"),("red","Emotion, threat, body state"),("orange","Reward, motivation, action"),("grey","Relays, rhythm, brainstem")],
   canvas="70 Maps/Canvas/Brain and neuroscience map.canvas")

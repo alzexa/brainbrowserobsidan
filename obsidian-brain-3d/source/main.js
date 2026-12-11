@@ -15,6 +15,11 @@ const CSS = `
 .b3d-tabs{display:flex;gap:4px;margin-bottom:8px;position:sticky;top:0;background:var(--background-primary);padding:2px 0}.b3d-tab{flex:1;text-align:center;padding:5px 0;border-radius:8px;cursor:pointer;background:var(--background-modifier-hover);color:var(--text-muted)}.b3d-tab.on{background:var(--interactive-accent);color:var(--text-on-accent)}
 .b3d-row{padding:5px 8px;border-radius:6px;cursor:pointer}.b3d-row:hover{background:var(--background-modifier-hover)}.b3d-row.on{background:var(--interactive-accent);color:var(--text-on-accent)}
 .b3d-search{width:100%;margin-bottom:4px}
+.b3d-lbl{position:absolute;pointer-events:none;color:#fff;font-size:11px;background:rgba(10,12,20,.72);padding:1px 6px;border-radius:5px;white-space:nowrap;transform:translate(-50%,-130%)}
+.b3d-lbl.main{background:rgba(255,210,74,.92);color:#111;font-weight:600}
+.b3d:fullscreen{background:var(--background-primary);padding:8px;height:100vh;overflow:auto}.b3d:fullscreen .b3d-view{height:calc(100vh - 16px)}.b3d:fullscreen .b3d-side{max-height:calc(100vh - 16px)}
+.b3d-back{cursor:pointer;color:var(--text-accent);font-size:12px}
+@media (max-width:700px){.b3d-view{height:420px;flex-basis:100%}.b3d-side{max-height:none;flex-basis:100%}}
 .b3d-hint{position:absolute;left:10px;bottom:8px;color:rgba(255,255,255,.6);font-size:11px}
 .b3d-side{flex:1 1 300px;min-width:260px;max-height:560px;overflow:auto;padding:4px 6px}
 .b3d-side h3{margin:.2em 0 .3em}
@@ -167,7 +172,7 @@ export async function mount(container, opts){
   });
 
   // ---------- state & helpers
-  const state={tab:"info",mode:"regions",sel:null,sys:null,cortexMode:"solid",cutLeft:false,spin:false,hover:null};
+  const state={hist:[],tab:"info",mode:"regions",sel:null,sys:null,cortexMode:"solid",cutLeft:false,spin:false,hover:null};
   const lineGroup=new THREE.Group(); scene.add(lineGroup);
   const pulses=[];
   function clearLines(){ while(lineGroup.children.length){ const o=lineGroup.children.pop(); o.geometry&&o.geometry.dispose(); } pulses.length=0; }
@@ -232,6 +237,7 @@ export async function mount(container, opts){
   function renderSide(){
     let h=`<div class="b3d-tabs">${[["info","Info"],["regions","Regions"],["systems","Systems"]].map(([t,n])=>`<span class="b3d-tab${state.tab===t?" on":""}" data-tab="${t}">${n}</span>`).join("")}</div>`;
     if(state.tab==="info"){
+    if(state.hist.length&&(state.sel||state.sys)) h+=`<div><span class="b3d-back" data-back="1">← Back</span></div>`;
     if(state.sel){
       const r=byId[state.sel];
       h+=`<h3><span class="b3d-dot" style="background:#${new THREE.Color(regColor[r.id]).getHexString()}"></span>${esc(r.name)}</h3>`;
@@ -286,14 +292,28 @@ export async function mount(container, opts){
     const body=`---\ntype: knowledge\ntags: [brain]\n---\n# ${name}\n\nStarted from [[70 Maps/Brain 3D|Brain 3D]] and the [[${regs.canvas}|Brain and neuroscience map]].\n\n${card?card.text.replace(/^### .*\n/,"")+"\n\n":""}## My notes\n\n`;
     await app.vault.create(path,body); openNote(path);
   }
-  function select(id){ state.tab="info"; state.sel=id; state.sys=null; refresh(); focusOn(id); }
-  function selectSys(id){ state.tab="info"; state.sys=id; state.sel=null; refresh(); }
+  function pushHist(){ if(state.sel||state.sys){ const last=state.hist[state.hist.length-1]; if(!last||last.sel!==state.sel||last.sys!==state.sys) state.hist.push({sel:state.sel,sys:state.sys}); if(state.hist.length>30) state.hist.shift(); } }
+  function goBack(){ const h=state.hist.pop(); if(!h) return; state.tab="info"; state.sel=h.sel; state.sys=h.sys; refresh(); if(h.sel) focusOn(h.sel); }
+  function select(id){ pushHist(); state.tab="info"; state.sel=id; state.sys=null; refresh(); focusOn(id); }
+  function selectSys(id){ pushHist(); state.tab="info"; state.sys=id; state.sel=null; refresh(); }
   function selectGrp(id){ state.tab="info"; state.sel=null; state.sys=null; const g=groupById[id]; state.sys="__g"; sysById.__g={id:"__g",name:g.name,color:"#ffd24a",cards:[g.card],members:g.members,links:[]}; refresh(); side.insertAdjacentHTML("afterbegin",g.note?`<a class="b3d-open b3d-note" data-p="${esc(g.note)}">Open note: ${esc(g.note.split("/").pop())}</a>`:""); }
-  function refresh(){ paint(); refreshLines(); renderSide(); }
+  let labels=[];
+  function setLabels(){
+    labels.forEach(l=>l.el.remove()); labels=[];
+    let ids=[];
+    if(state.sys){ ids=sysById[state.sys].members.flatMap(expand).map(i=>[i,false]); }
+    else if(state.sel){ ids=[[state.sel,true],...linksOf(state.sel).flatMap(l=>expand(l.other)).map(i=>[i,false])]; }
+    const seen=new Set();
+    ids.filter(([i])=>!seen.has(i)&&seen.add(i)).slice(0,10).forEach(([i,main])=>{ const a=anchors[i]; if(!a||!a.length) return; const el=document.createElement("div"); el.className="b3d-lbl"+(main?" main":""); el.textContent=byId[i].name.replace(/ \(.*\)$/,""); view.appendChild(el); labels.push({el,p:a[a.length-1]}); });
+  }
+  const _v=new THREE.Vector3();
+  function placeLabels(){ if(!labels.length) return; const w=view.clientWidth,h=view.clientHeight; labels.forEach(l=>{ _v.copy(l.p).project(camera); const vis=_v.z<1&&!(state.cutLeft&&l.p.x<-0.5); l.el.style.display=vis?"block":"none"; if(vis){ l.el.style.left=((_v.x+1)/2*w)+"px"; l.el.style.top=((1-_v.y)/2*h)+"px"; } }); }
+  function refresh(){ paint(); refreshLines(); renderSide(); setLabels(); }
   function focusOn(id){ const a=anchors[id]; if(!a||!a.length) return; const p=a.reduce((s,v)=>s.add(v),new THREE.Vector3()).divideScalar(a.length); goal={p:p.clone().multiplyScalar(.5).add(target.clone().multiplyScalar(.5)),t:0}; }
   let goal=null;
   side.addEventListener("click",(e)=>{
     const cr=e.target.closest(".b3d-create"); if(cr){ e.preventDefault(); createNote(cr.dataset.reg); return; }
+    if(e.target.closest("[data-back]")){ goBack(); return; }
     const tb=e.target.closest("[data-tab]"); if(tb){ state.tab=tb.dataset.tab; renderSide(); return; }
     const t=e.target.closest("[data-reg],[data-sys],[data-grp],.b3d-note"); if(!t) return;
     if(t.dataset.reg) select(t.dataset.reg); else if(t.dataset.sys) selectSys(t.dataset.sys); else if(t.dataset.grp) selectGrp(t.dataset.grp);
@@ -306,6 +326,7 @@ export async function mount(container, opts){
   const legendHtml=()=>state.mode==="thickness"?'cortical thickness <span style="display:inline-block;width:90px;height:8px;vertical-align:middle;background:linear-gradient(90deg,#450054,#3b5189,#218f8c,#5eca61,#fde724)"></span> 1 to 6 mm':'<span style="color:#a06bff">&#9632;</span> default mode &nbsp; <span style="color:#ff7a59">&#9632;</span> salience &nbsp; <span style="color:#4aa3ff">&#9632;</span> central executive &nbsp; <span style="color:#6b7388">&#9632;</span> other';
   const legend=document.createElement("div"); legend.className="b3d-hint"; legend.style.cssText="left:auto;right:10px;display:none"; view.appendChild(legend);
   const cb=mkBtn("Cut left side",()=>{ state.cutLeft=!state.cutLeft; cb.classList.toggle("on",state.cutLeft); applyMode(); });
+  mkBtn("Full screen",()=>{ if(document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen&&root.requestFullscreen(); });
   const sb=mkBtn("Spin",()=>{ state.spin=!state.spin; sb.classList.toggle("on",state.spin); });
   const views={Left:[-1,0,0.12],Right:[1,0,0.12],Top:[0,-.001,1],Front:[0,1,0.1],Back:[0,-1,0.1]};
   const vs=document.createElement("select"); vs.className="b3d-sel"; vs.innerHTML='<option value="">View…</option>'+Object.keys(views).map(n=>`<option>${n}</option>`).join(""); bar.appendChild(vs);
@@ -351,7 +372,7 @@ export async function mount(container, opts){
     if(state.spin){ const a=.004,x=camera.position.x-target.x,y=camera.position.y-target.y; camera.position.x=target.x+x*Math.cos(a)-y*Math.sin(a); camera.position.y=target.y+x*Math.sin(a)+y*Math.cos(a); }
     if(goal){ controls.target.lerp(goal.p,.12); goal.t+=1; if(goal.t>40) goal=null; }
     pulses.forEach(p=>{ p.t=(p.t+.006)%1; p.ball.position.copy(p.cv.getPoint(p.t)); });
-    controls.update(); renderer.render(scene,camera);
+    controls.update(); renderer.render(scene,camera); placeLabels();
   }
   applyMode(); refresh(); loop();
 }
