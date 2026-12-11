@@ -8,7 +8,7 @@ try {
   const st = await app.vault.adapter.stat(dir + "/brain3d.js");
   const ver = String(st ? st.mtime + ":" + st.size : "0");
   if (!window.Brain3D || window.__b3dVer !== ver) {
-    for (const k of Object.keys(window)) if (k.startsWith("__b3dData:")) delete window[k];
+    for (const k of Object.keys(window)) if (k.startsWith("__b3dData:") || k.startsWith("__b3dVol:") || k.startsWith("__b3dInst:")) delete window[k];
     const code = await app.vault.adapter.read(dir + "/brain3d.js");
     (0, eval)(code);
     window.__b3dVer = ver;

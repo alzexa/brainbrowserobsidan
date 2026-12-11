@@ -20,6 +20,17 @@ const CSS = `
 .b3d:fullscreen{background:var(--background-primary);padding:8px;height:100vh;overflow:auto}.b3d:fullscreen .b3d-view{height:calc(100vh - 16px)}.b3d:fullscreen .b3d-side{max-height:calc(100vh - 16px)}
 .b3d-back{cursor:pointer;color:var(--text-accent);font-size:12px}
 @media (max-width:700px){.b3d-view{height:420px;flex-basis:100%}.b3d-side{max-height:none;flex-basis:100%}}
+.b3d-vol2{display:block}.b3d-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.b3d-grid.one{grid-template-columns:1fr}
+.b3d-pan{background:var(--background-secondary);border-radius:10px;padding:8px}.b3d-pt{font-weight:600;margin-bottom:4px}.b3d-ps{font-weight:400;color:var(--text-muted);font-size:12px}
+.b3d-pw{position:relative;background:#000;border-radius:8px;overflow:hidden}.b3d-pw canvas{display:block;width:100%;height:auto;cursor:crosshair;touch-action:none}
+.b3d-o{position:absolute;color:rgba(255,255,255,.7);font-size:11px;font-weight:700;pointer-events:none}.b3d-o.t{top:3px;left:50%}.b3d-o.b{bottom:3px;left:50%}.b3d-o.l{left:5px;top:50%}.b3d-o.r{right:5px;top:50%}
+.b3d-ptip{position:absolute;display:none;pointer-events:none;background:rgba(10,12,20,.9);color:#fff;padding:2px 7px;border-radius:6px;font-size:12px;white-space:nowrap}
+.b3d-info label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0;font-size:13px}.b3d-coord input{width:62px}.b3d-coord{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0;font-size:13px}.b3d-btns{margin:6px 0}.b3d-tiny{color:var(--text-muted);font-size:12px;margin-top:6px}
+@media (max-width:700px){.b3d-grid{grid-template-columns:1fr}}
+.b3d-expanded{position:fixed!important;inset:0;z-index:9999;background:var(--background-primary);padding:10px;overflow:auto;margin:0!important;max-width:none!important}
+.b3d-expanded .b3d-view{height:calc(100vh - 20px)!important;flex-basis:70%}.b3d-expanded .b3d-side{max-height:calc(100vh - 20px)!important}
+.b3d-gizmo{position:absolute;left:8px;bottom:8px;width:124px;text-align:center;color:rgba(255,255,255,.7);font-size:11px;line-height:1.2}.b3d-gizmo canvas{display:block;width:124px;height:124px;cursor:pointer}
+.b3d-nm{position:absolute;pointer-events:none;color:rgba(255,255,255,.92);font-size:10.5px;text-shadow:0 0 3px #000,0 0 3px #000,0 0 5px #000;white-space:nowrap;transform:translate(-50%,-50%)}
 .b3d-hint{position:absolute;left:10px;bottom:8px;color:rgba(255,255,255,.6);font-size:11px}
 .b3d-side{flex:1 1 300px;min-width:260px;max-height:560px;overflow:auto;padding:4px 6px}
 .b3d-side h3{margin:.2em 0 .3em}
@@ -66,14 +77,17 @@ export async function mount(container, opts){
   const nv = meta.nv;
   const positions = new Float32Array(nv*3); for (let i=0;i<nv*3;i++) positions[i]=pos16[i]*meta.scale;
 
+  // Dataview re-renders the block whenever any vault file changes. Keep ONE live viewer and just re-attach it.
+  const instKey="__b3dInst:"+dir+":3d";
+  if(window[instKey]&&window[instKey].root){ container.innerHTML=""; window[instKey].attach(container); return; }
   container.empty?.(); container.innerHTML="";
   const root=container.createDiv?container.createDiv({cls:"b3d"}):container.appendChild(document.createElement("div"));
   root.className="b3d";
-  root.innerHTML=`<div class="b3d-view"><div class="b3d-bar"></div><div class="b3d-tip"></div><div class="b3d-hint">drag = rotate · scroll/pinch = zoom · right-drag = pan · click a region</div></div><div class="b3d-side"></div>`;
+  root.innerHTML=`<div class="b3d-view"><div class="b3d-bar"></div><div class="b3d-tip"></div><div class="b3d-gizmo"><canvas width="208" height="208"></canvas><div class="b3d-gcap"></div></div></div><div class="b3d-side"></div>`;
   const view=root.querySelector(".b3d-view"), bar=root.querySelector(".b3d-bar"), tip=root.querySelector(".b3d-tip"), side=root.querySelector(".b3d-side");
 
   const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));
+  renderer.setPixelRatio(1);
   renderer.localClippingEnabled=true;
   view.insertBefore(renderer.domElement,view.firstChild);
   const scene=new THREE.Scene();
@@ -161,7 +175,7 @@ export async function mount(container, opts){
     if(r.atlas){
       const L=new THREE.Vector3(),Rr=new THREE.Vector3(); let nl=0,nr=0;
       regVerts[r.id].forEach(i=>{ const x=positions[i*3]; (x<0?L:Rr).add(new THREE.Vector3(x,positions[i*3+1],positions[i*3+2])); x<0?nl++:nr++; });
-      const snap=(sum,n,sign)=>{ if(!n) return null; const c=sum.clone().divideScalar(n); let best=1e9,bi=0; for(const i of regVerts[r.id]){ if((positions[i*3]<0)!==(sign<0)) continue; const dx=positions[i*3]-c.x,dy=positions[i*3+1]-c.y,dz=positions[i*3+2]-c.z; const dd=dx*dx+dy*dy+dz*dz; if(dd<best){best=dd;bi=i;} } return new THREE.Vector3(positions[bi*3],positions[bi*3+1],positions[bi*3+2]); };
+      const snap=(sum,n,sign)=>{ if(!n) return null; const c=sum.clone().divideScalar(n); let best=1e9,bi=0; for(const i of regVerts[r.id]){ if((positions[i*3]<0)!==(sign<0)) continue; const dx=positions[i*3]-c.x,dy=positions[i*3+1]-c.y,dz=positions[i*3+2]-c.z; const dd=dx*dx+dy*dy+dz*dz; if(dd<best){best=dd;bi=i;} } const p=new THREE.Vector3(positions[bi*3],positions[bi*3+1],positions[bi*3+2]); const na=geo.attributes.normal; p.userData={n:new THREE.Vector3(na.getX(bi),na.getY(bi),na.getZ(bi))}; return p; };
       anchors[r.id]=[snap(L,nl,-1),snap(Rr,nr,1)].filter(Boolean);
     } else {
       const ms=regMeshes[r.id]||[];
@@ -172,7 +186,8 @@ export async function mount(container, opts){
   });
 
   // ---------- state & helpers
-  const state={hist:[],tab:"info",mode:"regions",sel:null,sys:null,cortexMode:"solid",cutLeft:false,spin:false,hover:null};
+  let dirty=true;
+  const state={names:true,hist:[],tab:"info",mode:"regions",sel:null,sys:null,cortexMode:"solid",cutLeft:false,spin:false,hover:null};
   const lineGroup=new THREE.Group(); scene.add(lineGroup);
   const pulses=[];
   function clearLines(){ while(lineGroup.children.length){ const o=lineGroup.children.pop(); o.geometry&&o.geometry.dispose(); } pulses.length=0; }
@@ -200,6 +215,7 @@ export async function mount(container, opts){
     });
   }
   function paint(){
+    dirty=true;
     cur.set(base);
     const set=(id,col,mix)=>{ (regVerts[id]||[]).forEach(i=>{ cur[i*3]+=(col.r-cur[i*3])*mix; cur[i*3+1]+=(col.g-cur[i*3+1])*mix; cur[i*3+2]+=(col.b-cur[i*3+2])*mix; }); };
     const white=new THREE.Color(1,1,1), yellow=new THREE.Color(1,.85,.3);
@@ -250,7 +266,7 @@ export async function mount(container, opts){
       h+=`<div>`;
       if(r.note) h+=`<a class="b3d-open b3d-note" data-p="${esc(r.note)}">Open note: ${esc(r.note.split("/").pop())}</a>`;
       gs.forEach(g=>{ if(g.note) h+=`<a class="b3d-open b3d-note" data-p="${esc(g.note)}">Open: ${esc(g.note.split("/").pop())}</a>`; });
-      h+=`<a class="b3d-open b3d-note" data-p="${esc(regs.canvas)}">Open the brain canvas</a></div>`;
+      h+=`<a class="b3d-open b3d-note" data-p="${esc(regs.canvas)}">Open the brain canvas</a><a class="b3d-open b3d-slices" data-reg="${r.id}">Show on MRI slices</a></div>`;
       const ls=linksOf(r.id);
       if(ls.length){ h+=`<div class="b3d-sec">Connections (arrows on your canvas)</div>`; ls.forEach(l=>{ const o=expand(l.other)[0]; h+=`<span class="b3d-conn" data-reg="${o}">${l.dir==="out"?"→":"←"} <b>${esc(nameOf(l.other))}</b>${l.label?` <span style="color:var(--text-muted)">· ${esc(l.label)}</span>`:""}</span>`; }); }
       const ss=regs.systems.filter(s=>s.members.flatMap(expand).includes(r.id));
@@ -304,7 +320,7 @@ export async function mount(container, opts){
     if(state.sys){ ids=sysById[state.sys].members.flatMap(expand).map(i=>[i,false]); }
     else if(state.sel){ ids=[[state.sel,true],...linksOf(state.sel).flatMap(l=>expand(l.other)).map(i=>[i,false])]; }
     const seen=new Set();
-    ids.filter(([i])=>!seen.has(i)&&seen.add(i)).slice(0,10).forEach(([i,main])=>{ const a=anchors[i]; if(!a||!a.length) return; const el=document.createElement("div"); el.className="b3d-lbl"+(main?" main":""); el.textContent=byId[i].name.replace(/ \(.*\)$/,""); view.appendChild(el); labels.push({el,p:a[a.length-1]}); });
+    ids.filter(([i])=>!seen.has(i)&&seen.add(i)).slice(0,10).forEach(([i,main])=>{ const a=anchors[i]; if(!a||!a.length) return; const el=document.createElement("div"); el.className="b3d-lbl"+(main?" main":""); el.textContent=byId[i].name.replace(/ \(.*\)$/,""); view.appendChild(el); labels.push({el,p:a[a.length-1],id:i}); });
   }
   const _v=new THREE.Vector3();
   function placeLabels(){ if(!labels.length) return; const w=view.clientWidth,h=view.clientHeight; labels.forEach(l=>{ _v.copy(l.p).project(camera); const vis=_v.z<1&&!(state.cutLeft&&l.p.x<-0.5); l.el.style.display=vis?"block":"none"; if(vis){ l.el.style.left=((_v.x+1)/2*w)+"px"; l.el.style.top=((1-_v.y)/2*h)+"px"; } }); }
@@ -312,6 +328,7 @@ export async function mount(container, opts){
   function focusOn(id){ const a=anchors[id]; if(!a||!a.length) return; const p=a.reduce((s,v)=>s.add(v),new THREE.Vector3()).divideScalar(a.length); goal={p:p.clone().multiplyScalar(.5).add(target.clone().multiplyScalar(.5)),t:0}; }
   let goal=null;
   side.addEventListener("click",(e)=>{
+    const sl=e.target.closest(".b3d-slices"); if(sl){ e.preventDefault(); window.__b3dSlices=sl.dataset.reg; openNote("70 Maps/Brain slices"); return; }
     const cr=e.target.closest(".b3d-create"); if(cr){ e.preventDefault(); createNote(cr.dataset.reg); return; }
     if(e.target.closest("[data-back]")){ goBack(); return; }
     const tb=e.target.closest("[data-tab]"); if(tb){ state.tab=tb.dataset.tab; renderSide(); return; }
@@ -326,13 +343,16 @@ export async function mount(container, opts){
   const legendHtml=()=>state.mode==="thickness"?'cortical thickness <span style="display:inline-block;width:90px;height:8px;vertical-align:middle;background:linear-gradient(90deg,#450054,#3b5189,#218f8c,#5eca61,#fde724)"></span> 1 to 6 mm':'<span style="color:#a06bff">&#9632;</span> default mode &nbsp; <span style="color:#ff7a59">&#9632;</span> salience &nbsp; <span style="color:#4aa3ff">&#9632;</span> central executive &nbsp; <span style="color:#6b7388">&#9632;</span> other';
   const legend=document.createElement("div"); legend.className="b3d-hint"; legend.style.cssText="left:auto;right:10px;display:none"; view.appendChild(legend);
   const cb=mkBtn("Cut left side",()=>{ state.cutLeft=!state.cutLeft; cb.classList.toggle("on",state.cutLeft); applyMode(); });
-  mkBtn("Full screen",()=>{ if(document.fullscreenElement) document.exitFullscreen(); else root.requestFullscreen&&root.requestFullscreen(); });
+  const fsb=mkBtn("Full screen",()=>setExpanded(!expanded));
+  const nmb=mkBtn("Names: on",()=>{ state.names=!state.names; nmb.textContent="Names: "+(state.names?"on":"off"); dirty=true; });
   const sb=mkBtn("Spin",()=>{ state.spin=!state.spin; sb.classList.toggle("on",state.spin); });
   const views={Left:[-1,0,0.12],Right:[1,0,0.12],Top:[0,-.001,1],Front:[0,1,0.1],Back:[0,-1,0.1]};
   const vs=document.createElement("select"); vs.className="b3d-sel"; vs.innerHTML='<option value="">View…</option>'+Object.keys(views).map(n=>`<option>${n}</option>`).join(""); bar.appendChild(vs);
-  vs.addEventListener("change",()=>{ const v=views[vs.value]; if(!v) return; const d=new THREE.Vector3(...v).normalize().multiplyScalar(340); camera.position.copy(target).add(d); controls.update(); vs.value=""; });
+  const snapView=v=>{ const d=new THREE.Vector3(...v).normalize().multiplyScalar(340); camera.position.copy(target).add(d); controls.update(); dirty=true; };
+  vs.addEventListener("change",()=>{ const v=views[vs.value]; if(!v) return; snapView(v); vs.value=""; });
   mkBtn("Reset",()=>{ state.sel=null; state.sys=null; cb.classList.remove("on"); state.cutLeft=false; state.cortexMode="solid"; mb.textContent="Cortex: solid"; state.mode="networks"; colb.click(); camera.position.copy(target).add(new THREE.Vector3(-300,120,90)); controls.target.copy(target); applyMode(); refresh(); });
   function applyMode(){
+    dirty=true;
     const m=state.cortexMode; cortex.visible=m!=="hidden"; cortexMat.opacity=m==="glass"?.22:1; cortexMat.depthWrite=m!=="glass";
     const cl=state.cutLeft?[cutPlane]:[]; cortexMat.clippingPlanes=cl; subMats.forEach(x=>x.clippingPlanes=cl); cortexMat.needsUpdate=true; subMats.forEach(x=>x.needsUpdate=true);
   }
@@ -352,69 +372,188 @@ export async function mount(container, opts){
     if(cortexHits.length){ const f=cortexHits[0].face; const r=labToReg[lab[f.a]]||labToReg[lab[f.b]]||labToReg[lab[f.c]]; return r; }
     return null;
   }
-  let down=null;
+  const short=id=>{ const r=byId[id]; const t=r.card?regs.cards[r.card].text:(r.blurb||""); const mm=t.match(/\*\*Does:\*\*\s*([^\n]+)/); let s=(mm?mm[1]:t.split("\n")[0]).replace(/\*\*/g,"").replace(/[✅🟡🔸]/g,"").trim(); return s.length>120?s.slice(0,117).replace(/\s+\S*$/,"")+"…":s; };
+  let down=null, lastPick=0;
   renderer.domElement.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY};});
   renderer.domElement.addEventListener("pointerup",e=>{ if(!down) return; const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y); down=null; if(moved>5) return; const id=pick(e); if(id) select(id); else { state.sel=null; state.sys=null; refresh(); } });
   renderer.domElement.addEventListener("pointermove",e=>{
-    if(e.buttons) return; const id=pick(e);
+    if(e.buttons) return; const now=performance.now(); if(now-lastPick<60) return; lastPick=now; const id=pick(e);
     if(id!==state.hover){ state.hover=id; paint(); }
-    if(id){ const rc=view.getBoundingClientRect(); tip.style.display="block"; tip.textContent=byId[id].name; tip.style.left=(e.clientX-rc.left+12)+"px"; tip.style.top=(e.clientY-rc.top+12)+"px"; } else tip.style.display="none";
+    if(id){ const rc=view.getBoundingClientRect(); tip.style.display="block"; tip.innerHTML="<b>"+esc(byId[id].name)+"</b><br><span style='opacity:.8'>"+esc(short(id))+"</span>"; tip.style.whiteSpace="normal"; tip.style.maxWidth="260px"; const x=e.clientX-rc.left+14,y=e.clientY-rc.top+14; tip.style.left=Math.min(x,rc.width-270)+"px"; tip.style.top=Math.min(y,rc.height-70)+"px"; } else tip.style.display="none";
   });
   renderer.domElement.addEventListener("pointerleave",()=>{tip.style.display="none"; if(state.hover){state.hover=null;paint();}});
+  // hover a row in the Regions tab to see where it is on the brain
+  side.addEventListener("mouseover",e=>{ const r=e.target.closest(".b3d-row[data-reg]"); const id=r?r.dataset.reg:null; if(id!==state.hover){ state.hover=id; paint(); } });
+  side.addEventListener("mouseleave",()=>{ if(state.hover){ state.hover=null; paint(); } });
 
-  function resize(){ const w=view.clientWidth,h=view.clientHeight; if(!w||!h) return; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
-  const ro=new ResizeObserver(resize); ro.observe(view); resize();
-  let raf=0, alive=true;
-  function loop(){
-    if(!alive) return;
-    if(!root.isConnected){ alive=false; ro.disconnect(); renderer.dispose(); geo.dispose(); return; }
-    raf=requestAnimationFrame(loop);
-    if(state.spin){ const a=.004,x=camera.position.x-target.x,y=camera.position.y-target.y; camera.position.x=target.x+x*Math.cos(a)-y*Math.sin(a); camera.position.y=target.y+x*Math.sin(a)+y*Math.cos(a); }
-    if(goal){ controls.target.lerp(goal.p,.12); goal.t+=1; if(goal.t>40) goal=null; }
-    pulses.forEach(p=>{ p.t=(p.t+.006)%1; p.ball.position.copy(p.cv.getPoint(p.t)); });
-    controls.update(); renderer.render(scene,camera); placeLabels();
+  // ---- orientation gizmo (clickable: snaps the view)
+  const gc=root.querySelector(".b3d-gizmo canvas"), gcap=root.querySelector(".b3d-gcap"), gx=gc.getContext("2d");
+  const AX=[{v:[1,0,0],p:"R",n:"L",c:"#ff6b6b",view:[1,0,.12],viewN:[-1,0,.12]},{v:[0,1,0],p:"A",n:"P",c:"#6bdc8b",view:[0,1,.1],viewN:[0,-1,.1]},{v:[0,0,1],p:"S",n:"I",c:"#6bb6ff",view:[0,-.001,1],viewN:[0,-.001,-1]}];
+  const gHits=[]; const _g=new THREE.Vector3();
+  function drawGizmo(){
+    const W=gc.width,c=W/2,Rr=W*.30; gx.clearRect(0,0,W,W); gHits.length=0;
+    const items=[];
+    AX.forEach(a=>{ [[1,a.p,a.view],[-1,a.n,a.viewN]].forEach(([s,lab,view])=>{ _g.set(a.v[0]*s,a.v[1]*s,a.v[2]*s).transformDirection(camera.matrixWorldInverse); items.push({x:c+_g.x*Rr,y:c-_g.y*Rr,z:_g.z,lab,col:a.c,pos:s>0,view}); }); });
+    items.sort((p,q)=>p.z-q.z);
+    gx.font="bold 22px sans-serif"; gx.textAlign="center"; gx.textBaseline="middle";
+    items.forEach(it=>{ gx.strokeStyle=it.col; gx.globalAlpha=it.pos?.95:.45; gx.lineWidth=it.pos?4:2.5; gx.beginPath(); gx.moveTo(c,c); gx.lineTo(it.x,it.y); gx.stroke();
+      gx.globalAlpha=1; gx.fillStyle=it.pos?it.col:"rgba(255,255,255,.55)"; gx.beginPath(); gx.arc(it.x,it.y,it.pos?15:12,0,6.3); gx.fillStyle="rgba(10,12,20,.8)"; gx.fill(); gx.strokeStyle=it.col; gx.lineWidth=2; gx.stroke(); gx.fillStyle=it.pos?it.col:"rgba(255,255,255,.7)"; gx.font=(it.pos?"bold 20px":"16px")+" sans-serif"; gx.fillText(it.lab,it.x,it.y+1); gHits.push(it); });
+    const d=camera.position.clone().sub(target).normalize(); const ad=[Math.abs(d.x),Math.abs(d.y),Math.abs(d.z)]; const mx=ad.indexOf(Math.max(...ad));
+    gcap.textContent="Looking at the brain from the "+(mx===0?(d.x>0?"right":"left"):mx===1?(d.y>0?"front":"back"):(d.z>0?"top":"bottom"));
   }
-  applyMode(); refresh(); loop();
+  gc.addEventListener("click",e=>{ const r=gc.getBoundingClientRect(),k=gc.width/r.width,px=(e.clientX-r.left)*k,py=(e.clientY-r.top)*k; let best=null,bd=1e9; gHits.forEach(h=>{ const dd=Math.hypot(h.x-px,h.y-py); if(dd<bd){bd=dd;best=h;} }); if(best&&bd<26) snapView(best.view); });
+
+  // ---- names on the brain (only areas that face the camera, no overlaps)
+  const nameEls={}; regs.regions.forEach(r=>{ const el=document.createElement("div"); el.className="b3d-nm"; el.textContent=r.name.replace(/ \(.*\)$/,"").replace("Ventromedial / medial prefrontal cortex","Ventromedial PFC").replace("Dorsolateral prefrontal cortex","Dorsolateral PFC").replace("Orbitofrontal cortex","Orbitofrontal").replace("Anterior and mid cingulate cortex","Cingulate (ACC)").replace("Posterior cingulate and precuneus","Precuneus / PCC").replace("Inferior frontal gyrus","Broca's area").replace(/ cortex$/,"").replace("Auditory cortex and superior temporal gyrus","Auditory"); el.style.display="none"; view.appendChild(el); nameEls[r.id]=el; });
+  const _n=new THREE.Vector3(), _s=new THREE.Vector3();
+  function placeNames(){
+    const w=view.clientWidth,h=view.clientHeight, placed=[]; const mainIds=new Set(labels.map(l=>l.id));
+    const order=regs.regions.map(r=>r.id).sort((a,b)=>(a===state.sel?-1:0)-(b===state.sel?-1:0));
+    const camPos=camera.position;
+    order.forEach(id=>{ const el=nameEls[id]; const r=byId[id]; let show=false;
+      if(state.names&&!mainIds.has(id)&&anchors[id]){
+        const surface=!!r.atlas; if((surface&&state.cortexMode!=="solid")||(!surface&&state.cortexMode==="solid")) { el.style.display="none"; return; }
+        let best=null,bd=1e9;
+        anchors[id].forEach(p=>{ if(state.cutLeft&&p.x<-0.5) return; if(surface&&p.userData&&p.userData.n){ _s.copy(camPos).sub(p); if(_s.dot(p.userData.n)<=0) return; } const dd=p.distanceTo(camPos); if(dd<bd){bd=dd;best=p;} });
+        if(best){ _n.copy(best).project(camera); if(_n.z<1&&Math.abs(_n.x)<1&&Math.abs(_n.y)<1){ const x=(_n.x+1)/2*w,y=(1-_n.y)/2*h, bw=el.textContent.length*6+6; if(!placed.some(q=>Math.abs(q.x-x)<(q.w+bw)/2&&Math.abs(q.y-y)<13)){ placed.push({x,y,w:bw}); el.style.left=x+"px"; el.style.top=y+"px"; show=true; } } }
+      }
+      el.style.display=show?"block":"none"; });
+  }
+
+  function resize(){ const w=view.clientWidth,h=view.clientHeight; if(!w||!h) return; const dpr=window.devicePixelRatio||1; const pr=Math.min(dpr, (w*h*dpr*dpr>2.2e6)?1.0:1.5); renderer.setPixelRatio(pr); renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); dirty=true; }
+  const ro=new ResizeObserver(resize); ro.observe(view);
+  controls.addEventListener("change",()=>{dirty=true;});
+  // ---- full screen = a fixed overlay (not browser fullscreen): survives Dataview re-renders and is fast
+  let expanded=false, host=container;
+  function setExpanded(on){
+    expanded=on; fsb.textContent=on?"Close full screen":"Full screen";
+    if(on){ root.classList.add("b3d-expanded"); document.body.appendChild(root); document.addEventListener("keydown",esc_); }
+    else { root.classList.remove("b3d-expanded"); document.removeEventListener("keydown",esc_); host.appendChild(root); }
+    resize(); dirty=true;
+  }
+  function esc_(e){ if(e.key==="Escape") setExpanded(false); }
+  // ---- render loop: draws only when something changed, pauses when hidden
+  let running=false, paused=false, inView=true;
+  const io=new IntersectionObserver(es=>{ inView=es[0].isIntersecting; if(inView){ dirty=true; kick(); } }); io.observe(view);
+  function kick(){ if(!running&&!paused){ running=true; requestAnimationFrame(frame); } }
+  function frame(){
+    if(!root.isConnected){ running=false; paused=true; return; }
+    if(!inView&&!expanded){ running=false; return; }
+    requestAnimationFrame(frame);
+    let animating=false;
+    if(state.spin){ const a=.004,x=camera.position.x-target.x,y=camera.position.y-target.y; camera.position.x=target.x+x*Math.cos(a)-y*Math.sin(a); camera.position.y=target.y+x*Math.sin(a)+y*Math.cos(a); animating=true; }
+    if(goal){ controls.target.lerp(goal.p,.12); goal.t+=1; if(goal.t>40) goal=null; animating=true; }
+    if(pulses.length){ pulses.forEach(p=>{ p.t=(p.t+.006)%1; p.ball.position.copy(p.cv.getPoint(p.t)); }); animating=true; }
+    if(controls.update()) dirty=true;
+    if(dirty||animating){ dirty=false; renderer.render(scene,camera); drawGizmo(); placeLabels(); placeNames(); }
+  }
+  const instance={root,attach(c){ host=c; if(!expanded) c.appendChild(root); paused=false; resize(); dirty=true; kick(); }};
+  window[instKey]=instance;
+  resize(); applyMode(); refresh(); kick();
+  if(window.__b3dFocus&&byId[window.__b3dFocus]){ const f=window.__b3dFocus; window.__b3dFocus=null; select(f); }
 }
 
 export async function mountVolume(container,{app,dir}){
   if (!document.getElementById("b3d-css")){ const st=document.createElement("style"); st.id="b3d-css"; st.textContent=CSS; document.head.appendChild(st); }
-  const read=async n=>app.vault.adapter.readBinary(dir+"/"+n);
-  const meta=JSON.parse(new TextDecoder().decode(await read("structural-meta.json")));
-  const vol=new Uint8Array(await read("structural-2mm.u8"));
-  const [ni,nj,nk]=meta.dims, vx=meta.voxel_mm;
+  const key="__b3dVol:"+dir;
+  if(!window[key]){
+    const read=async n=>app.vault.adapter.readBinary(dir+"/"+n);
+    const js=async n=>JSON.parse(new TextDecoder().decode(await read(n)));
+    const [meta,regs,tb,rb]=await Promise.all([js("mni-meta.json"),js("brain-regions.json"),read("mni-t1.u8"),read("mni-labels.rle")]);
+    const [nx,ny,nz]=meta.dims, n=nx*ny*nz, lab=new Uint8Array(n), r8=new Uint8Array(rb);
+    let o=0; for(let p=0;p<r8.length;p+=3){ const v=r8[p], len=r8[p+1]|(r8[p+2]<<8); lab.fill(v,o,o+len); o+=len; }
+    window[key]={meta,regs,t1:new Uint8Array(tb),lab};
+  }
+  const {meta,regs,t1,lab}=window[key];
+  const [nx,ny,nz]=meta.dims, [ox,oy,oz]=meta.origin, ids=meta.regions;
+  const byId={}; regs.regions.forEach(r=>byId[r.id]=r);
+  const hex=r=>{ if(r.atlas){ const h=(r.hue||220)/360,s=.55,l=.55,a=s*Math.min(l,1-l),f=n=>{const k=(n+h*12)%12;return l-a*Math.max(-1,Math.min(k-3,9-k,1));}; return [f(0)*255,f(8)*255,f(4)*255].map(Math.round);} const c={blue:[79,127,217],red:[224,82,79],orange:[242,154,58],grey:[154,163,179]}[r.kind]; return c; };
+  const col=ids.map(id=>byId[id]?hex(byId[id]):[128,128,128]);
+  const instKey="__b3dInst:"+dir+":vol";
+  if(window[instKey]&&window[instKey].root){ container.innerHTML=""; container.appendChild(window[instKey].root); if(window.__b3dSlices&&window[instKey].jumpTo){ window[instKey].jumpTo(window.__b3dSlices); window.__b3dSlices=null; } return; }
   container.innerHTML="";
-  const root=document.createElement("div"); root.className="b3d"; container.appendChild(root);
-  root.style.cssText="display:block";
-  root.innerHTML=`<div class="b3d-vol" style="display:flex;gap:8px;flex-wrap:wrap"></div><div class="b3d-volinfo" style="margin:8px 0;color:var(--text-muted)"></div><label>Brightness <input type="range" min="40" max="300" value="130" class="b3d-bri"></label>`;
-  const wrap=root.querySelector(".b3d-vol"), info=root.querySelector(".b3d-volinfo"), bri=root.querySelector(".b3d-bri");
-  const pos={i:ni>>1,j:nj>>1,k:nk>>1};
-  const at=(i,j,k)=>vol[(i*nj+j)*nk+k];
-  // panel: fixed axis, horizontal axis, vertical axis (up = high k, or high j for axial)
-  const P=[{name:"Sagittal",fix:"i",h:"j",v:"k",w:nj,hh:nk},{name:"Coronal",fix:"j",h:"i",v:"k",w:ni,hh:nk},{name:"Axial",fix:"k",h:"i",v:"j",w:ni,hh:nj}];
-  const dimOf={i:ni,j:nj,k:nk};
+  const root=document.createElement("div"); root.className="b3d b3d-vol2"; container.appendChild(root);
+  root.innerHTML=`<div class="b3d-grid"></div>`;
+  const grid=root.querySelector(".b3d-grid");
+  const S={x:0,y:0,z:0,ov:"fill",op:55,lo:0,hi:100,cmap:"gray",big:null};
+  const idx=(x,y,z)=>((x-ox)*ny+(y-oy))*nz+(z-oz);
+  const inb=(x,y,z)=>x>=ox&&x<ox+nx&&y>=oy&&y<oy+ny&&z>=oz&&z<oz+nz;
+  const labAt=(x,y,z)=>inb(x,y,z)?lab[idx(x,y,z)]:0, t1At=(x,y,z)=>inb(x,y,z)?t1[idx(x,y,z)]:0;
+  const regionAt=(x,y,z)=>{ const l=labAt(x,y,z); return l?ids[l-1]:null; };
+  const cmaps={gray:v=>[v,v,v],hot:v=>[Math.min(255,v*3),Math.max(0,Math.min(255,(v-85)*3)),Math.max(0,Math.min(255,(v-170)*3))],spectral:v=>{ const t=v/255; return [Math.round(255*Math.min(1,Math.max(0,1.5-Math.abs(4*t-3)))),Math.round(255*Math.min(1,Math.max(0,1.5-Math.abs(4*t-2)))),Math.round(255*Math.min(1,Math.max(0,1.5-Math.abs(4*t-1))))]; },blue:v=>[v*.45,v*.75,v]};
+  // panels: horizontal axis, vertical axis (up), fixed axis
+  const P=[{name:"Axial",fix:"z",h:"x",v:"y",L:["L","R","P","A"]},{name:"Coronal",fix:"y",h:"x",v:"z",L:["L","R","I","S"]},{name:"Sagittal",fix:"x",h:"y",v:"z",L:["P","A","I","S"]}];
+  const lim={x:[ox,ox+nx-1],y:[oy,oy+ny-1],z:[oz,oz+nz-1]};
   P.forEach(p=>{
-    const d=document.createElement("div"); d.style.cssText="flex:1 1 220px;min-width:200px";
-    d.innerHTML=`<div class="b3d-sec">${p.name}</div><canvas style="width:100%;background:#000;border-radius:8px;cursor:crosshair;image-rendering:auto"></canvas><input type="range" style="width:100%">`;
-    wrap.appendChild(d); p.cv=d.querySelector("canvas"); p.cv.width=p.w; p.cv.height=p.hh; p.ctx=p.cv.getContext("2d"); p.img=p.ctx.createImageData(p.w,p.hh);
-    p.sl=d.querySelector("input"); p.sl.min=0; p.sl.max=dimOf[p.fix]-1; p.sl.value=pos[p.fix];
-    p.sl.addEventListener("input",()=>{pos[p.fix]=+p.sl.value; draw();});
-    const set=e=>{ const r=p.cv.getBoundingClientRect(); const x=Math.floor((e.clientX-r.left)/r.width*p.w), y=p.hh-1-Math.floor((e.clientY-r.top)/r.height*p.hh); pos[p.h]=Math.max(0,Math.min(dimOf[p.h]-1,x)); pos[p.v]=Math.max(0,Math.min(dimOf[p.v]-1,y)); draw(); };
-    let down=false; p.cv.addEventListener("pointerdown",e=>{down=true;p.cv.setPointerCapture(e.pointerId);set(e);}); p.cv.addEventListener("pointermove",e=>{if(down)set(e);}); p.cv.addEventListener("pointerup",()=>down=false);
+    const d=document.createElement("div"); d.className="b3d-pan";
+    d.innerHTML=`<div class="b3d-pt">${p.name}<span class="b3d-ps"></span></div><div class="b3d-pw"><canvas></canvas><span class="b3d-o t">${p.L[3]}</span><span class="b3d-o b">${p.L[2]}</span><span class="b3d-o l">${p.L[0]}</span><span class="b3d-o r">${p.L[1]}</span><div class="b3d-ptip"></div></div>`;
+    grid.appendChild(d); p.el=d; p.cv=d.querySelector("canvas"); p.tip=d.querySelector(".b3d-ptip"); p.ps=d.querySelector(".b3d-ps");
+    p.w=lim[p.h][1]-lim[p.h][0]+1; p.hh=lim[p.v][1]-lim[p.v][0]+1;
+    p.off=document.createElement("canvas"); p.off.width=p.w; p.off.height=p.hh; p.octx=p.off.getContext("2d"); p.img=p.octx.createImageData(p.w,p.hh);
+    p.cv.width=p.w*3; p.cv.height=p.hh*3; p.ctx=p.cv.getContext("2d");
+    const pos=e=>{ const r=p.cv.getBoundingClientRect(); const a=Math.floor((e.clientX-r.left)/r.width*p.w), b=p.hh-1-Math.floor((e.clientY-r.top)/r.height*p.hh); return {a:Math.max(0,Math.min(p.w-1,a)),b:Math.max(0,Math.min(p.hh-1,b))}; };
+    const set=e=>{ const {a,b}=pos(e); S[p.h]=lim[p.h][0]+a; S[p.v]=lim[p.v][0]+b; draw(); };
+    let down=false;
+    p.cv.addEventListener("pointerdown",e=>{down=true;p.cv.setPointerCapture(e.pointerId);set(e);});
+    p.cv.addEventListener("pointermove",e=>{ if(down){set(e);return;} const {a,b}=pos(e); const c={x:S.x,y:S.y,z:S.z}; c[p.h]=lim[p.h][0]+a; c[p.v]=lim[p.v][0]+b; const r=regionAt(c.x,c.y,c.z); if(r){ const rc=p.cv.getBoundingClientRect(); p.tip.style.display="block"; p.tip.textContent=byId[r].name; p.tip.style.left=(e.clientX-rc.left+12)+"px"; p.tip.style.top=(e.clientY-rc.top+12)+"px"; } else p.tip.style.display="none"; });
+    p.cv.addEventListener("pointerleave",()=>p.tip.style.display="none");
+    p.cv.addEventListener("pointerup",()=>down=false);
+    p.cv.addEventListener("wheel",e=>{ e.preventDefault(); S[p.fix]=Math.max(lim[p.fix][0],Math.min(lim[p.fix][1],S[p.fix]+(e.deltaY>0?-1:1))); draw(); },{passive:false});
+    p.cv.addEventListener("dblclick",()=>{ S.big=S.big===p.name?null:p.name; layout(); });
   });
+  const info=document.createElement("div"); info.className="b3d-pan b3d-info"; grid.appendChild(info);
+  info.innerHTML=`<div class="b3d-pt">Where am I?</div>
+  <div class="b3d-where"></div>
+  <div class="b3d-coord">MNI mm <label>x <input type="number" data-c="x"></label><label>y <input type="number" data-c="y"></label><label>z <input type="number" data-c="z"></label></div>
+  <div class="b3d-btns"><a class="b3d-open b3d-go3d">Show in Brain 3D</a><a class="b3d-open b3d-note2">Open note</a></div>
+  <div class="b3d-ctl"><label>Find a region <select class="b3d-find"><option value="">Jump to…</option></select></label>
+  <label>Atlas overlay <select class="b3d-ov"><option value="fill">Colour fill</option><option value="outline">Outlines</option><option value="off">Off</option></select></label>
+  <label>Overlay strength <input type="range" class="b3d-op" min="10" max="90" value="55"></label>
+  <label>Colours <select class="b3d-cm"><option value="gray">Grey</option><option value="hot">Hot</option><option value="spectral">Spectral</option><option value="blue">Blue</option></select></label>
+  <label>Darkest <input type="range" class="b3d-lo" min="0" max="80" value="0"></label>
+  <label>Brightest <input type="range" class="b3d-hi" min="30" max="100" value="100"></label></div>
+  <div class="b3d-tiny">Click or drag in a slice to move. Mouse wheel scrolls through slices. Double-click a slice to enlarge it.</div>`;
+  const q=s=>info.querySelector(s);
+  const sel=q(".b3d-find"); (meta.used).slice().sort((a,b)=>byId[a].name.localeCompare(byId[b].name)).forEach(id=>{ const o=document.createElement("option"); o.value=id; o.textContent=byId[id].name.replace(/ \(.*\)$/,""); sel.appendChild(o); });
+  sel.addEventListener("change",()=>{ jump(sel.value); sel.value=""; });
+  q(".b3d-ov").addEventListener("change",e=>{S.ov=e.target.value;draw();}); q(".b3d-op").addEventListener("input",e=>{S.op=+e.target.value;draw();});
+  q(".b3d-cm").addEventListener("change",e=>{S.cmap=e.target.value;draw();}); q(".b3d-lo").addEventListener("input",e=>{S.lo=+e.target.value;draw();}); q(".b3d-hi").addEventListener("input",e=>{S.hi=+e.target.value;draw();});
+  info.querySelectorAll("[data-c]").forEach(inp=>inp.addEventListener("change",()=>{ S[inp.dataset.c]=Math.max(lim[inp.dataset.c][0],Math.min(lim[inp.dataset.c][1],Math.round(+inp.value))); draw(); }));
+  q(".b3d-go3d").addEventListener("click",()=>{ const r=regionAt(S.x,S.y,S.z); if(r){ window.__b3dFocus=r; app.workspace.openLinkText("70 Maps/Brain 3D","",false); } });
+  q(".b3d-note2").addEventListener("click",()=>{ const r=regionAt(S.x,S.y,S.z); const n=r&&byId[r].note; app.workspace.openLinkText(n||regs.canvas,"",false); });
+  function jump(id){ const c=meta.centroids[id]; if(!c) return; S.x=c[0];S.y=c[1];S.z=c[2]; draw(); }
+  function layout(){ P.forEach(p=>p.el.style.display=(!S.big||S.big===p.name)?"":"none"); info.style.display=S.big?"none":""; grid.classList.toggle("one",!!S.big); }
   function draw(){
-    const g=bri.value/100;
+    const lo=S.lo*2.55, hi=Math.max(lo+1,S.hi*2.55), cm=cmaps[S.cmap];
     P.forEach(p=>{
       const d=p.img.data;
-      for(let y=0;y<p.hh;y++) for(let x=0;x<p.w;x++){
-        const c={i:pos.i,j:pos.j,k:pos.k}; c[p.fix]=pos[p.fix]; c[p.h]=x; c[p.v]=p.hh-1-y;
-        const v=Math.min(255,at(c.i,c.j,c.k)*g), o=(y*p.w+x)*4; d[o]=d[o+1]=d[o+2]=v; d[o+3]=255;
+      for(let b=0;b<p.hh;b++) for(let a=0;a<p.w;a++){
+        const c={x:S.x,y:S.y,z:S.z}; c[p.h]=lim[p.h][0]+a; c[p.v]=lim[p.v][0]+(p.hh-1-b);
+        const i=idx(c.x,c.y,c.z), o=(b*p.w+a)*4;
+        let v=t1[i]; if(v===0){ d[o]=d[o+1]=d[o+2]=0; d[o+3]=255; continue; }
+        v=Math.max(0,Math.min(255,(v-lo)/(hi-lo)*255)); let rgb=cm(v);
+        const l=lab[i];
+        if(l&&S.ov!=="off"){
+          const cc=col[l-1];
+          if(S.ov==="fill"){ const k=S.op/100; rgb=[rgb[0]*(1-k)+cc[0]*k,rgb[1]*(1-k)+cc[1]*k,rgb[2]*(1-k)+cc[2]*k]; }
+          else { const A=lim[p.h][0]+a, Bv=lim[p.v][0]+(p.hh-1-b); const nb=[[1,0],[-1,0],[0,1],[0,-1]].some(([da,db])=>{ const q2={x:S.x,y:S.y,z:S.z}; q2[p.h]=A+da; q2[p.v]=Bv+db; return labAt(q2.x,q2.y,q2.z)!==l; }); if(nb) rgb=cc; }
+        }
+        d[o]=rgb[0];d[o+1]=rgb[1];d[o+2]=rgb[2];d[o+3]=255;
       }
-      p.ctx.putImageData(p.img,0,0);
-      const cx=pos[p.h]+.5, cy=p.hh-pos[p.v]-.5; p.ctx.strokeStyle="rgba(255,210,74,.8)"; p.ctx.lineWidth=1; p.ctx.beginPath(); p.ctx.moveTo(cx,0);p.ctx.lineTo(cx,p.hh);p.ctx.moveTo(0,cy);p.ctx.lineTo(p.w,cy);p.ctx.stroke();
-      p.sl.value=pos[p.fix];
+      p.octx.putImageData(p.img,0,0);
+      p.ctx.imageSmoothingEnabled=true; p.ctx.imageSmoothingQuality="high"; p.ctx.fillStyle="#000"; p.ctx.fillRect(0,0,p.cv.width,p.cv.height); p.ctx.drawImage(p.off,0,0,p.cv.width,p.cv.height);
+      const k=3, cx=(S[p.h]-lim[p.h][0]+.5)*k, cy=(p.hh-(S[p.v]-lim[p.v][0])-.5)*k;
+      p.ctx.strokeStyle="rgba(255,210,74,.85)"; p.ctx.lineWidth=1; p.ctx.beginPath(); p.ctx.moveTo(cx,0);p.ctx.lineTo(cx,p.cv.height);p.ctx.moveTo(0,cy);p.ctx.lineTo(p.cv.width,cy);p.ctx.stroke();
+      p.ps.textContent="  "+p.fix+" = "+S[p.fix]+" mm";
     });
-    info.textContent=`voxel (${pos.i}, ${pos.j}, ${pos.k}) of ${ni}x${nj}x${nk}, ${vx[0]} mm voxels · intensity ${at(pos.i,pos.j,pos.k)}/255`;
+    const r=regionAt(S.x,S.y,S.z), rr=r&&byId[r];
+    q(".b3d-where").innerHTML=rr?`<span class="b3d-dot" style="background:rgb(${col[ids.indexOf(r)].join(",")})"></span><b>${esc(rr.name)}</b><div style="color:var(--text-muted);font-size:12px">${esc((rr.blurb||regs.cards[rr.card]?.text||"").replace(/\*\*/g,"").split("\n")[0].replace(/^\*?\*?(Where|Does):\*?\*?\s*/,"").slice(0,170))}</div>`:`<span style="color:var(--text-muted)">${t1At(S.x,S.y,S.z)?"Inside the brain, no named region here":"Outside the brain"}</span>`;
+    ["x","y","z"].forEach(a=>{ const inp=q(`[data-c=${a}]`); if(document.activeElement!==inp) inp.value=S[a]; });
+    q(".b3d-go3d").style.display=r?"":"none"; q(".b3d-note2").style.display=r?"":"none";
   }
-  bri.addEventListener("input",draw); draw();
+  // start: centre of the brain, or jump from Brain 3D
+  S.x=0;S.y=-15;S.z=10;
+  if(window.__b3dSlices){ const id=window.__b3dSlices; window.__b3dSlices=null; if(meta.centroids[id]) jump(id); }
+  layout(); draw();
+  window[instKey]={root,jumpTo:id=>{ jump(id); }};
 }
