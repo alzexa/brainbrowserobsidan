@@ -11,6 +11,10 @@ const CSS = `
 .b3d-bar{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap}
 .b3d-bar button,.b3d-chip{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 10px;font-size:12px;cursor:pointer;box-shadow:none;height:auto}
 .b3d-bar button.on{background:rgba(120,160,255,.55)}
+.b3d-sel{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px 8px;font-size:12px;height:auto}.b3d-sel option{color:#000}
+.b3d-tabs{display:flex;gap:4px;margin-bottom:8px;position:sticky;top:0;background:var(--background-primary);padding:2px 0}.b3d-tab{flex:1;text-align:center;padding:5px 0;border-radius:8px;cursor:pointer;background:var(--background-modifier-hover);color:var(--text-muted)}.b3d-tab.on{background:var(--interactive-accent);color:var(--text-on-accent)}
+.b3d-row{padding:5px 8px;border-radius:6px;cursor:pointer}.b3d-row:hover{background:var(--background-modifier-hover)}.b3d-row.on{background:var(--interactive-accent);color:var(--text-on-accent)}
+.b3d-search{width:100%;margin-bottom:4px}
 .b3d-hint{position:absolute;left:10px;bottom:8px;color:rgba(255,255,255,.6);font-size:11px}
 .b3d-side{flex:1 1 300px;min-width:260px;max-height:560px;overflow:auto;padding:4px 6px}
 .b3d-side h3{margin:.2em 0 .3em}
@@ -163,7 +167,7 @@ export async function mount(container, opts){
   });
 
   // ---------- state & helpers
-  const state={mode:"regions",sel:null,sys:null,cortexMode:"solid",cutLeft:false,spin:false,hover:null};
+  const state={tab:"info",mode:"regions",sel:null,sys:null,cortexMode:"solid",cutLeft:false,spin:false,hover:null};
   const lineGroup=new THREE.Group(); scene.add(lineGroup);
   const pulses=[];
   function clearLines(){ while(lineGroup.children.length){ const o=lineGroup.children.pop(); o.geometry&&o.geometry.dispose(); } pulses.length=0; }
@@ -226,7 +230,8 @@ export async function mount(container, opts){
   function chip(label,attr,val,on){ return `<span class="b3d-chip${on?" on":""}" data-${attr}="${val}">${label}</span>`; }
 
   function renderSide(){
-    let h="";
+    let h=`<div class="b3d-tabs">${[["info","Info"],["regions","Regions"],["systems","Systems"]].map(([t,n])=>`<span class="b3d-tab${state.tab===t?" on":""}" data-tab="${t}">${n}</span>`).join("")}</div>`;
+    if(state.tab==="info"){
     if(state.sel){
       const r=byId[state.sel];
       h+=`<h3><span class="b3d-dot" style="background:#${new THREE.Color(regColor[r.id]).getHexString()}"></span>${esc(r.name)}</h3>`;
@@ -234,7 +239,7 @@ export async function mount(container, opts){
       gs.forEach(g=>h+=`<div>Part of ${chip(esc(nameOf(g.id)),"grp",g.id,false)}</div>`);
       if(r.card) h+=`<div>${md(app,regs.cards[r.card].text)}</div>`; else if(r.blurb) h+=`<div>${md(app,r.blurb)}</div>`;
       if(r.extra) r.extra.forEach(c=>h+=`<details><summary>${esc(regs.cards[c].title)}</summary>${md(app,regs.cards[c].text)}</details>`);
-      if(!r.own) h+=`<div class="b3d-card"><b>No note of your own for this yet.</b> The card above is the source. <a class="b3d-open b3d-create" data-reg="${r.id}">Create a note</a></div>`;
+      if(!r.own) h+=`<div class="b3d-card"><b>No note of your own for this yet.</b> <a class="b3d-open b3d-create" data-reg="${r.id}">Create a note</a></div>`;
       h+=`<div class="b3d-prev" data-prev="${esc(r.note||"")}"></div>`;
       h+=`<div>`;
       if(r.note) h+=`<a class="b3d-open b3d-note" data-p="${esc(r.note)}">Open note: ${esc(r.note.split("/").pop())}</a>`;
@@ -244,20 +249,24 @@ export async function mount(container, opts){
       if(ls.length){ h+=`<div class="b3d-sec">Connections (arrows on your canvas)</div>`; ls.forEach(l=>{ const o=expand(l.other)[0]; h+=`<span class="b3d-conn" data-reg="${o}">${l.dir==="out"?"→":"←"} <b>${esc(nameOf(l.other))}</b>${l.label?` <span style="color:var(--text-muted)">· ${esc(l.label)}</span>`:""}</span>`; }); }
       const ss=regs.systems.filter(s=>s.members.flatMap(expand).includes(r.id));
       if(ss.length){ h+=`<div class="b3d-sec">Systems and topics it takes part in</div>`; ss.forEach(s=>h+=chip(esc(s.name),"sys",s.id,false)); }
-      h+=`<div class="b3d-sec">All regions</div>`;
     } else if(state.sys){
       const s=sysById[state.sys];
       h+=`<h3>${esc(s.name)}</h3>`+s.cards.map(cardHtml).join("");
       h+=`<div class="b3d-sec">Regions involved</div>`+s.members.map(m=>chip(esc(nameOf(m)),"reg",expand(m)[0],false)).join("");
       h+=`<div class="b3d-sec">Lines</div>`+s.links.map(([a,b,l])=>`<div>${esc(nameOf(a))} → ${esc(nameOf(b))}${l?` <span style="color:var(--text-muted)">· ${esc(l)}</span>`:""}</div>`).join("");
-      h+=`<div class="b3d-sec">All regions</div>`;
     } else {
-      h+=`<h3>Brain 3D</h3><p>Click a region on the brain, or pick a region or system below. A yellow line goes to what it sends to, a blue line comes from what sends to it. Text comes from your <a class="b3d-note" data-p="${esc(regs.canvas)}">Brain and neuroscience map</a>.</p>`;
+      h+=`<h3>Brain 3D</h3><p>Click a region on the brain, or find one under <b>Regions</b>. Pick a network, chemical or topic under <b>Systems</b>. A yellow line goes to what a region sends to, a blue line comes from what sends to it.</p><p style="color:var(--text-muted)">Text comes from your <a class="b3d-note" data-p="${esc(regs.canvas)}">Brain and neuroscience map</a>.</p>`;
     }
-    const kinds=[["blue","Cortex"],["red","Emotion and body state"],["orange","Reward and action"],["grey","Relays and brainstem"]];
-    kinds.forEach(([k,n])=>{ h+=`<div style="margin:3px 0"><span class="b3d-dot" style="background:#${new THREE.Color(KINDCOL[k]).getHexString()}"></span><small>${n}</small> `+regs.regions.filter(r=>r.kind===k).map(r=>chip(esc(r.name.replace(/ \(.*\)$/,"")),"reg",r.id,r.id===state.sel)).join("")+`</div>`; });
-    ["network","chemical","circuit","life"].forEach(k=>{ const t={network:"Networks",chemical:"Chemicals",circuit:"Circuits",life:"Your life"}[k]; h+=`<div class="b3d-sec">${t}</div>`+regs.systems.filter(s=>s.kind===k).map(s=>chip(esc(s.name),"sys",s.id,s.id===state.sys)).join(""); });
+    } else if(state.tab==="regions"){
+      h+=`<input class="b3d-search" type="search" placeholder="Search regions…">`;
+      [["blue","Cortex"],["red","Emotion and body state"],["orange","Reward and action"],["grey","Relays and brainstem"]].forEach(([k,n])=>{
+        h+=`<div class="b3d-sec"><span class="b3d-dot" style="background:#${new THREE.Color(KINDCOL[k]).getHexString()}"></span>${n}</div>`+regs.regions.filter(r=>r.kind===k).map(r=>`<div class="b3d-row${r.id===state.sel?" on":""}" data-reg="${r.id}" data-name="${esc(r.name.toLowerCase())}">${esc(r.name)}</div>`).join("");
+      });
+    } else {
+      [["network","Networks"],["chemical","Chemicals"],["circuit","Circuits"],["life","Your life"]].forEach(([k,t])=>{ h+=`<div class="b3d-sec">${t}</div>`+regs.systems.filter(s=>s.kind===k).map(s=>`<div class="b3d-row${s.id===state.sys?" on":""}" data-sys="${s.id}">${esc(s.name)}</div>`).join(""); });
+    }
     side.innerHTML=h; side.scrollTop=0;
+    const se=side.querySelector(".b3d-search"); if(se) se.addEventListener("input",()=>{ const q=se.value.trim().toLowerCase(); side.querySelectorAll(".b3d-row").forEach(el=>el.style.display=!q||el.dataset.name.includes(q)?"":"none"); });
     const pv=side.querySelector(".b3d-prev"); if(pv&&pv.dataset.prev) preview(pv,pv.dataset.prev,state.sel);
   }
   async function preview(el,path,forSel){
@@ -277,14 +286,15 @@ export async function mount(container, opts){
     const body=`---\ntype: knowledge\ntags: [brain]\n---\n# ${name}\n\nStarted from [[70 Maps/Brain 3D|Brain 3D]] and the [[${regs.canvas}|Brain and neuroscience map]].\n\n${card?card.text.replace(/^### .*\n/,"")+"\n\n":""}## My notes\n\n`;
     await app.vault.create(path,body); openNote(path);
   }
-  function select(id){ state.sel=id; state.sys=null; refresh(); focusOn(id); }
-  function selectSys(id){ state.sys=id; state.sel=null; refresh(); }
-  function selectGrp(id){ state.sel=null; state.sys=null; const g=groupById[id]; state.sys="__g"; sysById.__g={id:"__g",name:g.name,color:"#ffd24a",cards:[g.card],members:g.members,links:[]}; refresh(); side.insertAdjacentHTML("afterbegin",g.note?`<a class="b3d-open b3d-note" data-p="${esc(g.note)}">Open note: ${esc(g.note.split("/").pop())}</a>`:""); }
+  function select(id){ state.tab="info"; state.sel=id; state.sys=null; refresh(); focusOn(id); }
+  function selectSys(id){ state.tab="info"; state.sys=id; state.sel=null; refresh(); }
+  function selectGrp(id){ state.tab="info"; state.sel=null; state.sys=null; const g=groupById[id]; state.sys="__g"; sysById.__g={id:"__g",name:g.name,color:"#ffd24a",cards:[g.card],members:g.members,links:[]}; refresh(); side.insertAdjacentHTML("afterbegin",g.note?`<a class="b3d-open b3d-note" data-p="${esc(g.note)}">Open note: ${esc(g.note.split("/").pop())}</a>`:""); }
   function refresh(){ paint(); refreshLines(); renderSide(); }
   function focusOn(id){ const a=anchors[id]; if(!a||!a.length) return; const p=a.reduce((s,v)=>s.add(v),new THREE.Vector3()).divideScalar(a.length); goal={p:p.clone().multiplyScalar(.5).add(target.clone().multiplyScalar(.5)),t:0}; }
   let goal=null;
   side.addEventListener("click",(e)=>{
     const cr=e.target.closest(".b3d-create"); if(cr){ e.preventDefault(); createNote(cr.dataset.reg); return; }
+    const tb=e.target.closest("[data-tab]"); if(tb){ state.tab=tb.dataset.tab; renderSide(); return; }
     const t=e.target.closest("[data-reg],[data-sys],[data-grp],.b3d-note"); if(!t) return;
     if(t.dataset.reg) select(t.dataset.reg); else if(t.dataset.sys) selectSys(t.dataset.sys); else if(t.dataset.grp) selectGrp(t.dataset.grp);
     else if(t.dataset.p){ e.preventDefault(); openNote(t.dataset.p); }
@@ -298,7 +308,8 @@ export async function mount(container, opts){
   const cb=mkBtn("Cut left side",()=>{ state.cutLeft=!state.cutLeft; cb.classList.toggle("on",state.cutLeft); applyMode(); });
   const sb=mkBtn("Spin",()=>{ state.spin=!state.spin; sb.classList.toggle("on",state.spin); });
   const views={Left:[-1,0,0.12],Right:[1,0,0.12],Top:[0,-.001,1],Front:[0,1,0.1],Back:[0,-1,0.1]};
-  Object.entries(views).forEach(([n,v])=>mkBtn(n,()=>{ const d=new THREE.Vector3(...v).normalize().multiplyScalar(340); camera.position.copy(target).add(d); controls.update(); }));
+  const vs=document.createElement("select"); vs.className="b3d-sel"; vs.innerHTML='<option value="">View…</option>'+Object.keys(views).map(n=>`<option>${n}</option>`).join(""); bar.appendChild(vs);
+  vs.addEventListener("change",()=>{ const v=views[vs.value]; if(!v) return; const d=new THREE.Vector3(...v).normalize().multiplyScalar(340); camera.position.copy(target).add(d); controls.update(); vs.value=""; });
   mkBtn("Reset",()=>{ state.sel=null; state.sys=null; cb.classList.remove("on"); state.cutLeft=false; state.cortexMode="solid"; mb.textContent="Cortex: solid"; state.mode="networks"; colb.click(); camera.position.copy(target).add(new THREE.Vector3(-300,120,90)); controls.target.copy(target); applyMode(); refresh(); });
   function applyMode(){
     const m=state.cortexMode; cortex.visible=m!=="hidden"; cortexMat.opacity=m==="glass"?.22:1; cortexMat.depthWrite=m!=="glass";
